@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz - Nomad'Art Afreek</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    /* Styles optimisés */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f8f9fa;
+      color: #333;
+    }
+    
+    .quiz-container {
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .quiz-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .quiz-icon {
+      font-size: 3rem;
+      color: #A84448;
+      margin-bottom: 1rem;
+    }
+    
+    .quiz-title {
+      font-size: 1.8rem;
+      color: #2E5266;
+      margin-bottom: 0.5rem;
+    }
+    
+    .quiz-subtitle {
+      color: #6D8A96;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    
+    .quiz-progress {
+      height: 6px;
+      background: #f0f0f0;
+      border-radius: 3px;
+      margin: 1.5rem 0;
+      overflow: hidden;
+    }
+    
+    .quiz-progress-bar {
+      height: 100%;
+      background: linear-gradient(to right, #FFD700, #A84448);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+    
+    .quiz-question {
+      margin: 1.5rem 0;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .quiz-answers {
+      display: grid;
+      gap: 0.8rem;
+    }
+    
+    .quiz-answer {
+      padding: 1rem;
+      border-radius: 12px;
+      background: #f8f9fa;
+      border: 2px solid #eee;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .quiz-answer:hover {
+      background: #f1f3f5;
+      transform: translateY(-2px);
+    }
+    
+    .quiz-answer.selected {
+      background: linear-gradient(135deg, #FFD700 0%, #A84448 100%);
+      color: white;
+      border-color: #FFD700;
+      box-shadow: 0 4px 15px rgba(168, 68, 72, 0.2);
+    }
+    
+    .answer-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .quiz-result {
+      text-align: center;
+      padding: 1rem 0;
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .result-icon {
+      font-size: 3.5rem;
+      color: #FFD700;
+      margin-bottom: 1rem;
+      animation: pulse 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    .result-title {
+      font-size: 1.5rem;
+      color: #2E5266;
+      margin-bottom: 1rem;
+    }
+    
+    .result-text {
+      color: #6D8A96;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    
+    .result-btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      background: linear-gradient(135deg, #A84448 0%, #FFD700 100%);
+      color: white;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(168, 68, 72, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .result-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(168, 68, 72, 0.4);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .quiz-container {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+      
+      .quiz-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER NOMAD'ART -->
+  <header class="nomad-header">
+    <div class="header-container">
+      <a href="/" class="logo">
+        <div class="logo-icon"></div>
+        <span class="logo-text">NOMAD'ART </span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link" id="nav-accueil">Accueil</a>
+        <a href="index.html#destinations" class="nav-link" id="nav-destinations">Destinations</a>
+        <a href="index.html#artistes" class="nav-link" id="nav-artistes">Artistes</a>
+        <a href="index.html#experiences" class="nav-link" id="nav-experiences">Expériences</a>
+        <a href="index.html#ethique" class="nav-link" id="nav-ethique">Notre Éthique</a>
+      </nav>
+      <button class="cta-header" id="header-reserver" onclick="window.location.href='reservation.html'">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span id="header-reserver-text">Réserver</span>
+      </button>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+  <br><br><br><br><br>
+  <!-- Conteneur principal du quiz -->
+  <div class="quiz-container" id="quiz-container">
+    <!-- Étape 1: Choix du profil -->
+    <div id="quiz-choice">
+      <div class="quiz-header">
+        <div class="quiz-icon">
+          <i class="fas fa-user-astronaut"></i>
+        </div>
+        <h2 class="quiz-title">Quel est votre profil ?</h2>
+        <p class="quiz-subtitle">
+          Répondez à quelques questions pour personnaliser votre expérience
+        </p>
+      </div>
+      
+      <div class="quiz-answers">
+        <div class="quiz-answer" id="btn-artiste">
+          <div class="answer-icon">
+            <i class="fas fa-paint-brush"></i>
+          </div>
+          <span>Je suis artiste</span>
+        </div>
+        
+        <div class="quiz-answer" id="btn-festivalier">
+          <div class="answer-icon">
+            <i class="fas fa-user"></i>
+          </div>
+          <span>Je suis festivalier</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Quiz pour les artistes -->
+    <div id="quiz-artiste" style="display:none;">
+      <div class="quiz-header">
+        <div class="quiz-icon">
+          <i class="fas fa-palette"></i>
+        </div>
+        <h2 class="quiz-title">Votre Profil Artistique</h2>
+        <p class="quiz-subtitle">
+          Aidez-nous à créer votre expérience personnalisée
+        </p>
+      </div>
+      
+      <div class="quiz-progress">
+        <div class="quiz-progress-bar" id="progress-artiste"></div>
+      </div>
+      
+      <!-- Questions pour les artistes -->
+      <div class="quiz-question" data-question="1">
+        <div class="question-text">Quelle est votre discipline principale ?</div>
+        <div class="quiz-answers">
+          <div class="quiz-answer" data-value="peinture">
+            <div class="answer-icon">
+              <i class="fas fa-brush"></i>
+            </div>
+            <span>Peinture / Arts visuels</span>
+          </div>
+          <div class="quiz-answer" data-value="musique">
+            <div class="answer-icon">
+              <i class="fas fa-music"></i>
+            </div>
+            <span>Musique / Performance</span>
+          </div>
+          <div class="quiz-answer" data-value="sculpture">
+            <div class="answer-icon">
+              <i class="fas fa-monument"></i>
+            </div>
+            <span>Sculpture / Installation</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="quiz-question" data-question="2" style="display:none;">
+        <div class="question-text">Que recherchez-vous principalement ?</div>
+        <div class="quiz-answers">
+          <div class="quiz-answer" data-value="exposer">
+            <div class="answer-icon">
+              <i class="fas fa-eye"></i>
+            </div>
+            <span>Exposer mes œuvres</span>
+          </div>
+          <div class="quiz-answer" data-value="collaborer">
+            <div class="answer-icon">
+              <i class="fas fa-hands-helping"></i>
+            </div>
+            <span>Collaborer avec des artistes</span>
+          </div>
+          <div class="quiz-answer" data-value="residence">
+            <div class="answer-icon">
+              <i class="fas fa-home"></i>
+            </div>
+            <span>Une résidence artistique</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="quiz-question" data-question="3" style="display:none;">
+        <div class="question-text">Quel est votre niveau d'expérience ?</div>
+        <div class="quiz-answers">
+          <div class="quiz-answer" data-value="debutant">
+            <div class="answer-icon">
+              <i class="fas fa-seedling"></i>
+            </div>
+            <span>Je débute</span>
+          </div>
+          <div class="quiz-answer" data-value="confirme">
+            <div class="answer-icon">
+              <i class="fas fa-star"></i>
+            </div>
+            <span>Artiste confirmé</span>
+          </div>
+          <div class="quiz-answer" data-value="professionnel">
+            <div class="answer-icon">
+              <i class="fas fa-award"></i>
+            </div>
+            <span>Professionnel reconnu</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Résultat pour les artistes -->
+      <div class="quiz-result" id="result-artiste">
+        <div class="result-icon">
+          <i class="fas fa-globe-africa"></i>
+        </div>
+        <h3 class="result-title">Artiste Nomade</h3>
+        <p class="result-text">
+          Votre profil correspond parfaitement à notre programme de résidence artistique 
+          en collaboration avec les maîtres artisans locaux.
+        </p>
+        <a href="reservation.html" class="result-btn">
+          <i class="fas fa-calendar-check"></i> Réserver ma résidence
+        </a>
+      </div>
+    </div>
+    
+    <!-- Quiz pour les festivaliers -->
+    <div id="quiz-festivalier" style="display:none;">
+      <div class="quiz-header">
+        <div class="quiz-icon">
+          <i class="fas fa-passport"></i>
+        </div>
+        <h2 class="quiz-title">Votre Expérience Festivalière</h2>
+        <p class="quiz-subtitle">
+          Personnalisez votre aventure artistique
+        </p>
+      </div>
+      
+      <div class="quiz-progress">
+        <div class="quiz-progress-bar" id="progress-festivalier"></div>
+      </div>
+      
+      <!-- Questions pour les festivaliers -->
+      <div class="quiz-question" data-question="1">
+        <div class="question-text">Quel type d'expérience vous attire ?</div>
+        <div class="quiz-answers">
+          <div class="quiz-answer" data-value="ateliers">
+            <div class="answer-icon">
+              <i class="fas fa-hands"></i>
+            </div>
+            <span>Ateliers pratiques</span>
+          </div>
+          <div class="quiz-answer" data-value="spectacles">
+            <div class="answer-icon">
+              <i class="fas fa-theater-masks"></i>
+            </div>
+            <span>Spectacles</span>
+          </div>
+          <div class="quiz-answer" data-value="rencontres">
+            <div class="answer-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <span>Rencontres avec artistes</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="quiz-question" data-question="2" style="display:none;">
+        <div class="question-text">Votre approche de voyage idéale ?</div>
+        <div class="quiz-answers">
+          <div class="quiz-answer" data-value="aventure">
+            <div class="answer-icon">
+              <i class="fas fa-map-marked-alt"></i>
+            </div>
+            <span>Immersion nature</span>
+          </div>
+          <div class="quiz-answer" data-value="culture">
+            <div class="answer-icon">
+              <i class="fas fa-landmark"></i>
+            </div>
+            <span>Culture approfondie</span>
+          </div>
+          <div class="quiz-answer" data-value="detente">
+            <div class="answer-icon">
+              <i class="fas fa-umbrella-beach"></i>
+            </div>
+            <span>Culture et détente</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="quiz-question" data-question="3" style="display:none;">
+        <div class="question-text">Durée de séjour idéale ?</div>
+        <div class="quiz-answers">
+          <div class="quiz-answer" data-value="weekend">
+            <div class="answer-icon">
+              <i class="fas fa-calendar-day"></i>
+            </div>
+            <span>Un week-end</span>
+          </div>
+          <div class="quiz-answer" data-value="semaine">
+            <div class="answer-icon">
+              <i class="fas fa-calendar-week"></i>
+            </div>
+            <span>3-5 jours</span>
+          </div>
+          <div class="quiz-answer" data-value="long">
+            <div class="answer-icon">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <span>Une semaine ou plus</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Résultat pour les festivaliers -->
+      <div class="quiz-result" id="result-festivalier">
+        <div class="result-icon">
+          <i class="fas fa-compass"></i>
+        </div>
+        <h3 class="result-title">Explorateur Culturel</h3>
+        <p class="result-text">
+          Nous vous recommandons notre parcours "Artisans du Mali" combinant 
+          ateliers textiles et rencontres avec les artistes.
+        </p>
+        <a href="reservation.html" class="result-btn">
+          <i class="fas fa-ticket-alt"></i> Réserver mon expérience
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <!-- FOOTER NOMAD'ART -->
+  <footer class="afro-footer">
+    <div class="footer-wave">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="#D3B88C"></path>
+        <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" fill="#D3B88C"></path>
+        <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="#D3B88C"></path>
+      </svg>
+    </div>
+    <div class="footer-container">
+      <div class="footer-col footer-about">
+        <div class="footer-logo">
+          <img src="images/pexels-1dera-16679219.jpg" alt="Nomad'Art Afreek" width="180">
+          <div class="logo-decoration"></div>
+        </div>
+        <p class="footer-description">
+          Plateforme d'expériences culturelles authentiques en Afrique de l'Ouest, créée en collaboration avec des communautés locales.
+        </p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook" class="social-icon">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="#" aria-label="Instagram" class="social-icon">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" aria-label="YouTube" class="social-icon">
+            <i class="fab fa-youtube"></i>
+          </a>
+          <a href="#" aria-label="TikTok" class="social-icon">
+            <i class="fab fa-tiktok"></i>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-title" id="footer-explorer">Explorer</h3>
+        <ul class="footer-links">
+          <li><a href="index.html#experiences" id="footer-link-experiences">Expériences</a></li>
+          <li><a href="index.html#artistes" id="footer-link-artistes">Artistes</a></li>
+          <li><a href="index.html#destinations" id="footer-link-destinations">Destinations</a></li>
+          <li><a href="index.html#festivals" id="footer-link-festivals">Festivals</a></li>
+          <li><a href="index.html#ethique" id="footer-link-blog">Ethique</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-title" id="footer-infos">Infos</h3>
+        <ul class="footer-links">
+          <li><a href="explications.html#faq" id="footer-link-faq">FAQ</a></li>
+          <li><a href="explications.html#conditions" id="footer-link-conditions">Conditions</a></li>
+          <li><a href="explications.html#confidentialite" id="footer-link-confidentialite">Confidentialité</a></li>
+          <li><a href="explications.html#charte-ethique" id="footer-link-ethique">Charte éthique</a></li>
+          <li><a href="explications.html#contact" id="footer-link-contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-container">
+        <div class="footer-legal">
+          <p id="footer-legal">&copy; 2023 Nomad'Art Afreek. Tous droits réservés.</p>
+          <div class="footer-lang">
+            <select aria-label="Choisir la langue" id="footer-lang-select">
+              <option value="fr">Français</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Éléments du DOM
+    const quizChoice = document.getElementById('quiz-choice');
+    const quizArtiste = document.getElementById('quiz-artiste');
+    const quizFestivalier = document.getElementById('quiz-festivalier');
+    
+    // Choix du profil
+    document.getElementById('btn-artiste').addEventListener('click', function() {
+      quizChoice.style.display = 'none';
+      quizArtiste.style.display = 'block';
+      showQuestion(quizArtiste, 1);
+    });
+    
+    document.getElementById('btn-festivalier').addEventListener('click', function() {
+      quizChoice.style.display = 'none';
+      quizFestivalier.style.display = 'block';
+      showQuestion(quizFestivalier, 1);
+    });
+    
+    // Configuration des quiz
+    setupQuiz(quizArtiste);
+    setupQuiz(quizFestivalier);
+    
+    function setupQuiz(quizContainer) {
+      const answers = quizContainer.querySelectorAll('.quiz-answer');
+      const progressBar = quizContainer.querySelector('.quiz-progress-bar');
+      const resultSection = quizContainer.querySelector('.quiz-result');
+      let currentQuestion = 1;
+      const totalQuestions = 3;
+      const userAnswers = {};
+      
+      answers.forEach(answer => {
+        answer.addEventListener('click', function() {
+          // Désélectionner toutes les réponses de cette question
+          const question = this.closest('.quiz-question');
+          const questionNumber = question.getAttribute('data-question');
+          question.querySelectorAll('.quiz-answer').forEach(a => {
+            a.classList.remove('selected');
+          });
+          
+          // Sélectionner cette réponse
+          this.classList.add('selected');
+          userAnswers[questionNumber] = this.getAttribute('data-value');
+          
+          // Mettre à jour la progression
+          progressBar.style.width = `${(Object.keys(userAnswers).length / totalQuestions) * 100}%`;
+          
+          // Passer à la question suivante
+          setTimeout(() => {
+            if (currentQuestion < totalQuestions) {
+              hideQuestion(quizContainer, currentQuestion);
+              currentQuestion++;
+              showQuestion(quizContainer, currentQuestion);
+            } else {
+              // Afficher le résultat après un délai
+              setTimeout(() => {
+                showResult(quizContainer, resultSection);
+              }, 500);
+            }
+          }, 300);
+        });
+      });
+    }
+    
+    function showQuestion(quizContainer, questionNumber) {
+      const question = quizContainer.querySelector(`.quiz-question[data-question="${questionNumber}"]`);
+      question.style.display = 'block';
+    }
+    
+    function hideQuestion(quizContainer, questionNumber) {
+      const question = quizContainer.querySelector(`.quiz-question[data-question="${questionNumber}"]`);
+      question.style.display = 'none';
+    }
+    
+    function showResult(quizContainer, resultSection) {
+      // Cacher toutes les questions
+      quizContainer.querySelectorAll('.quiz-question').forEach(q => {
+        q.style.display = 'none';
+      });
+      
+      // Afficher le résultat
+      resultSection.style.display = 'block';
+      
+      // Faire défiler jusqu'au résultat
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+  </script>
+</body>
+</html>

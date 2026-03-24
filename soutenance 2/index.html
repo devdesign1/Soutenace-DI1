@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nomad'Art – Explorez, Créez, Vivez l'Afrique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="nomad-header">
+        <div class="header-container">
+            <a href="/" class="logo">
+                <div class="logo-icon"></div>
+                <span class="logo-text">NOMAD'ART </span>
+            </a>
+            
+
+            <nav class="nav-links">
+              <a href="#hero" class="nav-link" id="nav-accueil">Accueil</a>
+                <a href="#destinations" class="nav-link" id="nav-destinations">Destinations</a>
+                <a href="#artistes" class="nav-link" id="nav-artistes">Artistes</a>
+                <a href="#experiences" class="nav-link" id="nav-experiences">Expériences</a>
+                <a href="#ethique" class="nav-link" id="nav-ethique">Notre Éthique</a>
+            </nav>
+
+            <button class="cta-header" id="header-reserver" onclick="window.location.href='reservation.html'">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span id="header-reserver-text">Réserver</span>
+            </button>
+
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <video class="hero-video" aria-label="Vidéo d'introduction artistique africaine" aria-describedby="videoDesc" autoplay muted loop playsinline>
+                <source src="videos/3015514-hd_1920_1080_24fps.mp4" type="video/mp4">
+                <!-- <img src="images/pexels-brett-sayles-1340502.jpg" alt="Atelier d'art africain" loading="lazy" decoding="async"> -->
+            </video>
+            <p id="videoDesc" class="sr-only">Vidéo montrant des artistes africains en pleine création</p>
+            
+            <div class="hero-overlay"></div>
+            
+            <div class="hero-content">
+                <h1 class="hero-title" id="hero-title">Nomad'Art – Explorez, Créez, Vivez l'Afrique
+                </h1>
+                <p class="hero-subtitle" id="hero-subtitle">Plongez dans une expérience unique de rencontres artistiques à travers l'Afrique de l'Ouest</p>
+                <a href="immersive.html" class="hero-cta" id="hero-cta-immersion">Immersion</a>
+            </div>
+            
+            <div class="scroll-down" onclick="scrollToContent()">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 5v14M19 12l-7 7-7-7"/>
+                </svg>
+            </div>
+        </section>
+        <!-- A propos de Nomad'Art Afreek -->
+         <section id="a-propos" class="about-section">
+      <div class="container">
+        <div class="about-content">
+          <h2 id="about-title">À propos de Nomad'Art Afreek</h2>
+          <p id="about-p1">Nomad'Art Afreek est bien plus qu'une plateforme de voyage. C'est une passerelle vers l'âme culturelle de l'Afrique de l'Ouest. 
+            Chaque destination, chaque artiste, chaque expérience que nous proposons est pensée pour éveiller vos sens et nourrir votre esprit. 
+          </p>
+          <p id="about-p2">
+            Notre mission ? Tisser des liens humains à travers l'art, la tradition et l'innovation. Rejoignez une communauté d'explorateurs 
+            curieux, de passionnés d'art et de créateurs de sens.
+          </p>
+          <a href="#experiences" class="btn-explore" id="about-explore">Explorer les expériences</a>
+        </div>
+        <div class="about-image">
+          <img src="images/pexels-magda-ehlers-pexels-2660262-removebg-preview.png" alt="Art africain traditionnel">
+        </div>
+      </div>
+    </section>
+
+
+           <!-- Destinations Section -->
+        <section id="destinations" class="destinations">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="dest-title">Nos Destinations</h2>
+                    <p id="dest-subtitle">Un voyage à travers l'Afrique de l'Ouest</p>
+                </div>
+             <div class="destinations-timeline">
+      <div class="destination-item left">
+        <div class="destination-content">
+          <div class="destination-info">
+            <img src="images/pexels-leon-aschemann-734730704-20901476.jpg" alt="Drapeau Sénégal" class="destination-icon">
+            <h3 id="dest1-title">Dakar, Sénégal</h3>
+            <p id="dest1-desc">Découvrez l'art contemporain sénégalais...</p>
+            <span class="date" id="dest1-date">Mars 2024</span>
+          </div>
+        </div>
+      </div>
+      <div class="destination-item right">
+        <div class="destination-content">
+          <div class="destination-info">
+            <img src="images/pexels-ali-eren-akkaya-2152776537-32469847.jpg" alt="Drapeau Mali" class="destination-icon">
+            <h3 id="dest2-title">Bamako, Mali</h3>
+            <p id="dest2-desc">Immersion dans la sculpture traditionnelle...</p>
+            <span class="date" id="dest2-date">Juin 2024</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="destination-item left">
+        <div class="destination-content">
+          <div class="destination-info">
+            <img src="images/pexels-spencer-4356144.jpg" alt="Drapeau Côte d'Ivoire" class="destination-icon">
+            <h3 id="dest3-title">Abidjan, Côte d'Ivoire</h3>
+            <p id="dest3-desc">Exploration de la musique traditionnelle...</p>
+            <span class="date" id="dest3-date">Septembre 2024</span>
+          </div>
+        </div>
+      </div>
+        <div class="destination-item right">
+        <div class="destination-content">
+          <div class="destination-info">
+            <img src="images/pexels-ali-eren-akkaya-2152776537-32469847.jpg" alt="Drapeau Mali" class="destination-icon">
+
+            <h3 id="dest2-title"> Burkina Faso            </h3>
+            <p id="dest2-desc">Grande tradition de masques, artisanat (bronze, textile), conte oral.
+              ...</p>
+            <span class="date" id="dest2-date">Fevrier 2024</span>
+          </div>
+        </div>
+      </div>
+      <div class="destination-item left">
+        <div class="destination-content">
+          <div class="destination-info">
+            <img src="images/pexels-spencer-4356144.jpg" alt="Drapeau Côte d'Ivoire" class="destination-icon">
+            <h3 id="dest3-title">Bénin</h3>
+            <p id="dest3-desc">Sculpteurs, tisserands et festivals locaux.
+              ...</p>
+            <span class="date" id="dest3-date">Decembre 2024</span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+            </div>
+        </section>
+    <!-- Artistes Section -->
+
+    <section class="artists-section" id="artistes">
+        <!-- Décorations SVG africaines -->
+        <div class="afro-svg afro-svg-art-1"></div>
+        <div class="afro-svg afro-svg-art-2"></div>
+        <!-- En-tête avec motif dynamique -->
+        <div class="section-header">
+            <h2 class="section-title" id="art-title">Rencontrez Nos Artisans d'Exception</h2>
+            <div class="african-pattern-divider"></div>
+            <p class="section-subtitle" id="art-subtitle">Découvrez les talents qui font vibrer l'âme de l'Afrique de l'Ouest</p>
+        </div>
+
+        <!-- Filtres interactifs -->
+        <div class="artist-filters">
+            <div class="filter-group">
+                <label for="country-filter" id="label-country"><i class="fas fa-map-marker-alt"></i> <span id="label-country-text">Pays :</span></label>
+                <div class="custom-dropdown" id="country-dropdown">
+                    <div class="dropdown-selected" data-value="all" id="country-all">Tous</div>
+                    <div class="dropdown-options">
+                        <div class="dropdown-option" data-value="all" id="country-all-option">Tous</div>
+                        <div class="dropdown-option" data-value="senegal" id="country-senegal">Sénégal</div>
+                        <div class="dropdown-option" data-value="mali" id="country-mali">Mali</div>
+                        <div class="dropdown-option" data-value="cote-ivoire" id="country-cote-ivoire">Côte d'Ivoire</div>
+                    </div>
+                </div>
+            </div>
+            <div class="filter-group">
+                <label for="art-filter" id="label-art"><i class="fas fa-paint-brush"></i> <span id="label-art-text">Discipline :</span></label>
+                <div class="custom-dropdown" id="art-dropdown">
+                    <div class="dropdown-selected" data-value="all" id="art-all">Toutes</div>
+                    <div class="dropdown-options">
+                        <div class="dropdown-option" data-value="all" id="art-all-option">Toutes</div>
+                        <div class="dropdown-option" data-value="textile" id="art-textile">Textile</div>
+                        <div class="dropdown-option" data-value="sculpture" id="art-sculpture">Sculpture</div>
+                        <div class="dropdown-option" data-value="musique" id="art-musique">Musique</div>
+                        <div class="dropdown-option" data-value="peinture" id="art-peinture">Peinture</div>
+                    </div>
+                </div>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Rechercher un artiste..." id="artist-search" aria-label="Rechercher un artiste...">
+                <button id="artist-search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <!-- Grille d'artistes moderne -->
+        <div class="artists-grid" id="artistsContainer">
+            <!-- Les cartes artistes seront générées dynamiquement par JS -->
+        </div>
+        
+
+        <!-- Pagination -->
+        <div class="pagination"></div>
+
+        <!-- Bannière promotionnelle -->
+        <div class="artist-promo">
+            <div class="promo-content">
+                <h3 id="promo-title">Vous êtes artiste ?</h3>
+                <p id="promo-desc">Rejoignez notre réseau et augmentez votre visibilité internationale</p>
+                <a href="upload.html" class="promo-cta" id="promo-cta">Postuler maintenant</a>
+            </div>
+            <div class="promo-image">
+              <img src="images/pexels-brett-sayles-1340502.jpg" alt="">
+            </div>
+        </div>
+    </section>
+      <!-- section experience -->
+    <!-- Expériences Section - Timeline Unique -->
+    <section id="experiences" class="experiences experiences-unique">
+      <!-- Décorations SVG africaines -->
+      <div class="afro-svg afro-svg-1"></div>
+      <div class="afro-svg afro-svg-2"></div>
+      <div class="afro-svg afro-svg-3"></div>
+      <div class="container">
+        <div class="section-header">
+          <h2 id="experiences-title" class="section-title">Expériences Immersives</h2>
+          <p id="experiences-subtitle" class="section-subtitle">Vivez l'art africain comme jamais auparavant</p>
+          <div class="african-pattern-divider"></div>
+        </div>
+        <div class="timeline-vertical">
+          <!-- Expérience 1 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-img">
+                <img src="images/pexels-brett-sayles-1340502.jpg" alt="Atelier créatif" loading="lazy">
+              </div>
+              <div class="timeline-content">
+                <h3 id="exp1-title">Atelier Créatif</h3>
+                <p id="exp1-desc">Plongez dans la création artistique avec des maîtres artisans locaux. Peinture, sculpture, tissage... une immersion authentique !</p>
+                <div class="timeline-badges">
+                  <span class="timeline-badge">3-4h</span>
+                  <span class="timeline-badge">8-12 pers.</span>
+                  <span class="timeline-badge">Tous niveaux</span>
+                </div>
+                <button class="timeline-btn" id="exp1-btn">Découvrir</button>
+              </div>
+            </div>
+            <svg class="timeline-svg" viewBox="0 0 60 200" preserveAspectRatio="none"><path d="M30,0 Q40,100 30,200" fill="none" stroke="#D3B88C" stroke-width="3" opacity="0.18"/></svg>
+          </div>
+          <!-- Expérience 2 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-img">
+                <img src="images/pexels-magda-ehlers-pexels-2660262-removebg-preview.png" alt="Concert traditionnel" loading="lazy">
+              </div>
+              <div class="timeline-content">
+                <h3 id="exp2-title">Concert Intime</h3>
+                <p id="exp2-desc">Vibrez au rythme des musiques ancestrales lors de concerts privés avec des griots et percussionnistes d'Afrique de l'Ouest.</p>
+                <div class="timeline-badges">
+                  <span class="timeline-badge">2-3h</span>
+                  <span class="timeline-badge">20-30 pers.</span>
+                  <span class="timeline-badge">Expérience unique</span>
+                </div>
+                <button class="timeline-btn" id="exp2-btn">Découvrir</button>
+              </div>
+            </div>
+            <svg class="timeline-svg" viewBox="0 0 60 200" preserveAspectRatio="none"><path d="M30,0 Q20,100 30,200" fill="none" stroke="#A84448" stroke-width="3" opacity="0.18"/></svg>
+          </div>
+          <!-- Expérience 3 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-img">
+                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&h=400&fit=crop" alt="Rencontres artistiques" loading="lazy">
+              </div>
+              <div class="timeline-content">
+                <h3 id="exp3-title">Gastronomie Locale</h3>
+                <p id="exp3-desc">Goûtez aux saveurs authentiques de chaque région. Marchés colorés, cuisines familiales, secrets culinaires transmis de génération en génération.</p>
+                <div class="timeline-badges">
+                  <span class="timeline-badge">2-4h</span>
+                  <span class="timeline-badge">6-10 pers.</span>
+                  <span class="timeline-badge">Dégustation</span>
+                </div>
+                <button class="timeline-btn" id="exp3-btn">Découvrir</button>
+              </div>
+            </div>
+            <svg class="timeline-svg" viewBox="0 0 60 200" preserveAspectRatio="none"><path d="M30,0 Q40,100 30,200" fill="none" stroke="#2E5266" stroke-width="3" opacity="0.18"/></svg>
+          </div>
+          <!-- Expérience 4 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-img">
+                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&h=400&fit=crop" alt="Rencontres artistiques" loading="lazy">
+              </div>
+              <div class="timeline-content">
+                <h3>Rencontres Artistiques</h3>
+                <p>Partagez des moments privilégiés avec les artistes locaux. Discussions, démonstrations et échanges culturels dans leurs ateliers.</p>
+                <div class="timeline-badges">
+                  <span class="timeline-badge">1-2h</span>
+                  <span class="timeline-badge">4-8 pers.</span>
+                  <span class="timeline-badge">Intime</span>
+                </div>
+                <button class="timeline-btn">Découvrir</button>
+              </div>
+            </div>
+            <svg class="timeline-svg" viewBox="0 0 60 200" preserveAspectRatio="none"><path d="M30,0 Q20,100 30,200" fill="none" stroke="#A777E3" stroke-width="3" opacity="0.18"/></svg>
+          </div>
+        </div>
+        <!-- CTA final -->
+        <div class="experiences-cta experiences-cta-unique">
+          <div class="cta-content">
+            <div class="cta-icon" aria-hidden="true" style="font-size:2.5rem;margin-bottom:0.5rem;">
+              <i class="fas fa-suitcase-rolling"></i>
+            </div>
+            <h3>Prêt à vivre l'aventure&nbsp;?</h3>
+            <p>
+              Nos expériences sont limitées à de petits groupes pour préserver l'authenticité des rencontres.<br>
+              <span style="color:#A84448;font-weight:500;">Réservez dès maintenant pour garantir votre place.</span>
+            </p>
+            <ul class="cta-list">
+              <li><i class="fas fa-check-circle" aria-hidden="true" style="color:#4CAF50"></i> Annulation flexible</li>
+              <li><i class="fas fa-check-circle" aria-hidden="true" style="color:#4CAF50"></i> Réponse sous 24h</li>
+              <li><i class="fas fa-check-circle" aria-hidden="true" style="color:#4CAF50"></i> Paiement sécurisé</li>
+            </ul>
+          </div>
+        </div>
+        <div style="text-align:center; margin-top:2rem;">
+          <a href="reservation.html" class="cta-reservation-btn">Réserver une expérience</a>
+        </div>
+          
+          
+        
+          
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+    <!-- Bouton flottant Exposer au festival -->
+    <div class="floating-vendor-btn">
+        <button class="vendor-cta"><i class="fas fa-bullhorn"></i></button>
+        <div class="vendor-info">
+          <p>Vous souhaitez exposer vos œuvres ou animer un atelier lors de notre prochain festival ? Découvrez les modalités et rejoignez la programmation !</p>
+          <a href="exposition.html" class="vendor-link">En savoir plus</a>
+        </div>
+    </div>
+
+    <!-- Section Ethique -->
+    <!-- Section Éthique & Valeurs -->
+    <section id="ethique" aria-labelledby="ethiqueTitle">
+        <div class="section-header">
+          <h2 id="ethiqueTitle" class="section-title">Notre Éthique</h2>
+          <div class="african-pattern-divider"></div>
+        </div>
+        <div class="container">
+            <!-- En-tête avec motif africain -->
+            <div class="section-header">
+                <p class="section-subtitle" id="ethique-subtitle">Voyager autrement, dans le respect des cultures et des communautés</p>
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-symbol">
+                        <svg viewBox="0 0 100 100" width="20" height="20">
+                            <path d="M20,50 Q50,20 80,50 T20,50" fill="none" stroke="#A84448" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="divider-line"></div>
+                </div>
+            </div>
+            <!-- Grille de valeurs -->
+            <div class="valeurs-grid">
+                <!-- Carte 1 : Équité -->
+                <div class="valeur-card">
+                    <div class="valeur-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3 id="valeur1-title">Équité</h3>
+                    <div class="valeur-content">
+                        <p id="valeur1-desc"><strong>Rémunération juste</strong> des artisans et artistes partenaires</p>
+                        <ul class="valeur-details">
+                            <li id="valeur1-li1">80% du prix revient directement aux créateurs</li>
+                            <li id="valeur1-li2">Contrats transparents et équitables</li>
+                        </ul>
+                    </div>
+                    <div class="valeur-decoration"></div>
+                </div>
+
+                <!-- Carte 2 : Authenticité -->
+                <div class="valeur-card">
+                    <div class="valeur-icon"><i class="fas fa-certificate"></i></div>
+                    <h3 id="valeur2-title">Authenticité</h3>
+                    <div class="valeur-content">
+                        <p id="valeur2-desc"><strong>Expériences réelles</strong> sans folklorisation</p>
+                        <ul class="valeur-details">
+                            <li id="valeur2-li1">Pratiques culturelles respectées</li>
+                            <li id="valeur2-li2">Intervenants locaux certifiés</li>
+                        </ul>
+                    </div>
+                    <div class="valeur-decoration"></div>
+                </div>
+
+                <!-- Carte 3 : Durabilité -->
+                <div class="valeur-card">
+                    <div class="valeur-icon"><i class="fas fa-leaf"></i></div>
+                    <h3 id="valeur3-title">Durabilité</h3>
+                    <div class="valeur-content">
+                        <p id="valeur3-desc"><strong>Impact positif</strong> sur les écosystèmes locaux</p>
+                        <ul class="valeur-details">
+                            <li id="valeur3-li1">Matériaux naturels et locaux</li>
+                            <li id="valeur3-li2">Compensation carbone des voyages</li>
+                        </ul>
+                    </div>
+                    <div class="valeur-decoration"></div>
+                </div>
+
+                <!-- Carte 4 : Transmission -->
+                <div class="valeur-card">
+                    <div class="valeur-icon"><i class="fas fa-hands-helping"></i></div>
+                    <h3 id="valeur4-title">Transmission</h3>
+                    <div class="valeur-content">
+                        <p id="valeur4-desc"><strong>Sauvegarde active</strong> des savoir-faire ancestraux</p>
+                        <ul class="valeur-details">
+                            <li id="valeur4-li1">Programmes de formation jeunes</li>
+                            <li id="valeur4-li2">Ateliers intergénérationnels</li>
+                        </ul>
+                    </div>
+                    <div class="valeur-decoration"></div>
+                </div>
+            </div>
+
+            <!-- Charte éthique complète -->
+            <div class="charte-ethique">
+                <div class="charte-visual">
+                    <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=800&h=800&fit=crop" alt="Artisanat africain" loading="lazy">
+                    <div class="charte-pattern"></div>
+                </div>
+                <div class="charte-content">
+                    <h3 id="charte-title">Notre Charte Éthique</h3>
+                    <p id="charte-desc">Engagés depuis notre création dans un tourisme <strong>responsable et respectueux</strong>, nous avons formalisé nos pratiques dans une charte exigeante :</p>
+                    
+                    <div class="charte-points">
+                        <div class="charte-item">
+                            <div class="charte-number">01</div>
+                            <div class="charte-text">
+                                <h4 id="charte1-title">Commerce Équitable</h4>
+                                <p id="charte1-desc">Prix justes, relations durables et paiements immédiats à nos partenaires locaux</p>
+                            </div>
+                        </div>
+                        
+                        <div class="charte-item">
+                            <div class="charte-number">02</div>
+                            <div class="charte-text">
+                                <h4 id="charte2-title">Protocole Culturel</h4>
+                                <p id="charte2-desc">Validation des expériences par des conseils d'anciens et d'artistes</p>
+                            </div>
+                        </div>
+                        
+                        <div class="charte-item">
+                            <div class="charte-number">03</div>
+                            <div class="charte-text">
+                                <h4 id="charte3-title">Écovolontariat</h4>
+                                <p id="charte3-desc">1 expérience achetée = 1 jour de formation pour un artisan local</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="btn-charte" id="charte-btn">
+                        <span id="charte-btn-text">Télécharger notre charte complète (PDF)</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18">
+                            <path d="M12,15 L12,3 M12,15 L8,11 M12,15 L16,11 M3,17 L3,21 L21,21 L21,17" stroke="currentColor" stroke-width="2" fill="none"/>
+                        </svg>
+                    </a>
+                  
+                </div>
+            </div>
+        </div>
+
+        <!-- Éléments décoratifs -->
+        <div class="ethique-decoration">
+            <div class="deco-element deco-1"></div>
+            <div class="deco-element deco-2"></div>
+        </div>
+    </section>
+
+     <!-- Footer -->
+    <footer class="afro-footer">
+        <div class="footer-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="#D3B88C"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" fill="#D3B88C"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="#D3B88C"></path>
+            </svg>
+        </div>
+
+        <div class="footer-container">
+            <!-- Colonne 1 : Logo & Description -->
+            <div class="footer-col footer-about">
+                <div class="footer-logo">
+                    <img src="logo-afro-experience.svg" alt="Nomad'Art Afreek" width="180">
+                    <div class="logo-decoration"></div>
+                </div>
+                <p class="footer-description">
+                    Plateforme d'expériences culturelles authentiques en Afrique de l'Ouest, créée en collaboration avec des communautés locales.
+                </p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook" class="social-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" aria-label="Instagram" class="social-icon">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" aria-label="YouTube" class="social-icon">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="#" aria-label="TikTok" class="social-icon">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Colonne 2 : Liens rapides -->
+            <div class="footer-col">
+                <h3 class="footer-title" id="footer-explorer">Explorer</h3>
+                <ul class="footer-links">
+                    <li><a href="#experiences" id="footer-link-experiences">Expériences</a></li>
+                    <li><a href="#artistes" id="footer-link-artistes">Artistes</a></li>
+                    <li><a href="#destinations" id="footer-link-destinations">Destinations</a></li>
+                    <li><a href="#festivals" id="footer-link-festivals">Festivals</a></li>
+                    <li><a href="#ethique" id="footer-link-blog">Ethique</a></li>
+                </ul>
+            </div>
+
+            <!-- Colonne 3 : Infos pratiques -->
+            <div class="footer-col">
+                <h3 class="footer-title" id="footer-infos">Infos</h3>
+                <ul class="footer-links">
+                    <li><a href="explications.html#faq" id="footer-link-faq">FAQ</a></li>
+                    <li><a href="explications.html#conditions" id="footer-link-conditions">Conditions</a></li>
+                    <li><a href="explications.html#confidentialite" id="footer-link-confidentialite">Confidentialité</a></li>
+                    <li><a href="explications.html#charte-ethique" id="footer-link-ethique">Charte éthique</a></li>
+                    <li><a href="explications.html#contact" id="footer-link-contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer bas -->
+        <div class="footer-bottom">
+            <div class="footer-container">
+                <div class="footer-legal">
+                    <p id="footer-legal">&copy; 2023 Nomad'Art Afreek. Tous droits réservés.</p>
+                    <div class="footer-lang">
+                        <select aria-label="Choisir la langue" id="footer-lang-select">
+                            <option value="fr">Français</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bouton retour en haut stylisé et centré -->
+    <button id="back-to-top" aria-label="Retour en haut" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:999;display:none;background:rgba(46,82,102,0.75);color:#FFD700;border:none;border-radius:50%;width:40px;height:40px;box-shadow:0 2px 8px rgba(46,82,102,0.13);font-size:1.3rem;cursor:pointer;align-items:center;justify-content:center;transition:background 0.3s,box-shadow 0.3s;backdrop-filter:blur(2px);">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
+    <!-- Modale fiche artiste -->
+    <div id="artist-modal" class="artist-modal" style="display:none;">
+      <div class="artist-modal-content">
+        <span class="artist-modal-close" id="artist-modal-close">&times;</span>
+        <div id="artist-modal-body"></div>
+      </div>
+    </div>
+
+    <script src="script.js" defer></script>
+    <script>
+    // Affiche le bouton retour en haut uniquement quand le footer est visible
+    const backToTopBtn = document.getElementById('back-to-top');
+    const footer = document.querySelector('footer');
+    if (backToTopBtn && footer) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            backToTopBtn.style.display = 'flex';
+          } else {
+            backToTopBtn.style.display = 'none';
+          }
+        });
+      }, { threshold: 0.1 });
+      observer.observe(footer);
+      backToTopBtn.addEventListener('click', function() {
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+    }
+    </script>
+</body>
+</html>
+<!-- Microdonnées SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TravelAgency",
+  "name": "Nomad'Art Afreek"
+}
+</script>

@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Réserver mon séjour – Nomad'Art Afreek</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Réservez votre expérience artistique unique en Afrique de l'Ouest avec Nomad'Art Afreek">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --deep-blue: #2E5266;
+      --rust-red: #A84448;
+      --gold: #FFD700;
+      --cream: #FFFBE9;
+      --light-bg: #f8f7f4;
+      --success-green: #4CAF50;
+      --error-red: #F44336;
+    }
+    
+    body { 
+      background: var(--light-bg); 
+      color: var(--deep-blue); 
+      font-family: 'Montserrat', sans-serif; 
+      margin: 0;
+      line-height: 1.6;
+    }
+    
+    /* Section principale améliorée */
+    .reservation-container {
+      max-width: 1200px;
+      margin: 8vh auto 5vh;
+      padding: 0 1rem;
+    }
+    
+    .reservation-main {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 12px 40px rgba(168, 68, 72, 0.12);
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Bannière d'en-tête */
+    .reservation-header {
+      background: linear-gradient(135deg, var(--rust-red) 0%, var(--deep-blue) 100%);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .reservation-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('images/african-pattern.png') center/cover;
+      opacity: 0.1;
+    }
+    
+    .reservation-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 1rem;
+      font-weight: 700;
+      position: relative;
+    }
+    
+    .reservation-title i {
+      margin-right: 0.8rem;
+      color: var(--gold);
+    }
+    
+    .reservation-subtitle {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+    
+    /* Section d'informations */
+    .reservation-infos {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--rust-red) 100%);
+      color: white;
+      border-radius: 16px;
+      padding: 2rem;
+      margin: 2rem;
+      box-shadow: 0 8px 24px rgba(168, 68, 72, 0.15);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    
+    .info-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(5px);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    
+    .info-card h3 {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    
+    .info-card i {
+      font-size: 1.3rem;
+      color: white;
+    }
+    
+    .info-card ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    
+    .info-card li {
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+    }
+    
+    .info-card li i {
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+    }
+    
+    .contact-mail {
+      color: white;
+      font-weight: 600;
+      text-decoration: underline;
+      transition: opacity 0.3s;
+    }
+    
+    .contact-mail:hover {
+      opacity: 0.8;
+    }
+    
+    /* Grille des expériences */
+    .experiences-section {
+      padding: 2rem;
+    }
+    
+    .section-title {
+      text-align: center;
+      color: var(--rust-red);
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: var(--gold);
+      margin: 0.8rem auto 0;
+    }
+    
+    .experiences-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .experience-card {
+      background: var(--cream);
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.1);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255, 215, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.5s ease forwards;
+    }
+    
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .experience-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 28px rgba(168, 68, 72, 0.15);
+      border-color: var(--gold);
+    }
+    
+    .card-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      position: relative;
+    }
+    
+    .card-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--rust-red);
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .experience-card-content {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .experience-card h3 {
+      color: var(--rust-red);
+      margin: 0 0 0.8rem;
+      font-size: 1.3rem;
+    }
+    
+    .experience-card p {
+      color: var(--deep-blue);
+      margin: 0 0 1.5rem;
+      flex: 1;
+    }
+    
+    .card-price {
+      font-weight: 700;
+      color: var(--rust-red);
+      margin-bottom: 1rem;
+    }
+    
+    .card-button {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--rust-red) 100%);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 0.8rem 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      transition: all 0.3s ease;
+      margin-top: auto;
+    }
+    
+    .card-button:hover {
+      background: linear-gradient(135deg, var(--rust-red) 0%, var(--gold) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(168, 68, 72, 0.2);
+    }
+    
+    /* Formulaire de réservation */
+    .reservation-form-section {
+      padding: 2rem;
+      background: var(--cream);
+      border-top: 2px dashed var(--gold);
+    }
+    
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .form-steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    
+    .form-steps::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      z-index: 1;
+    }
+    
+    .step {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--deep-blue);
+      position: relative;
+      z-index: 2;
+    }
+    
+    .step.active {
+      background: var(--gold);
+      color: white;
+    }
+    
+    .step.completed {
+      background: var(--success-green);
+      border-color: var(--success-green);
+      color: white;
+    }
+    
+    .step-label {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 0.8rem;
+      color: var(--deep-blue);
+    }
+    
+    .form-step {
+      display: none;
+    }
+    
+    .form-step.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--rust-red);
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid rgba(46, 82, 102, 0.2);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: var(--rust-red);
+      box-shadow: 0 0 0 3px rgba(168, 68, 72, 0.1);
+    }
+    
+    .form-control.error {
+      border-color: var(--error-red);
+    }
+    
+    .error-message {
+      color: var(--error-red);
+      font-size: 0.8rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+    
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+      gap: 1rem;
+    }
+    
+    .form-button {
+      padding: 0.8rem 1.8rem;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      flex: 1;
+      text-align: center;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--rust-red) 100%);
+      color: white;
+      border: none;
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--rust-red) 0%, var(--gold) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(168, 68, 72, 0.2);
+    }
+    
+    .btn-secondary {
+      background: white;
+      color: var(--deep-blue);
+      border: 2px solid var(--deep-blue);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(46, 82, 102, 0.05);
+    }
+    
+    /* Confirmation de réservation */
+    .reservation-confirmation {
+      text-align: center;
+      padding: 3rem 2rem;
+      display: none;
+    }
+    
+    .confirmation-icon {
+      font-size: 4rem;
+      color: var(--success-green);
+      margin-bottom: 1.5rem;
+      animation: bounce 1s infinite alternate;
+    }
+    
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+    
+    .confirmation-title {
+      color: var(--rust-red);
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    
+    .confirmation-text {
+      color: var(--deep-blue);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+    
+    .confirmation-details {
+      background: rgba(255, 215, 0, 0.1);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 2rem auto;
+      max-width: 500px;
+      text-align: left;
+    }
+    
+    .confirmation-details p {
+      margin: 0.5rem 0;
+    }
+    
+    /* Résumé de réservation */
+    .booking-summary {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+    }
+    
+    .summary-total {
+      font-weight: 700;
+      border-top: 1px solid #eee;
+      padding-top: 0.8rem;
+      margin-top: 0.8rem;
+    }
+    
+    /* Loader */
+    .loader {
+      display: none;
+      text-align: center;
+      margin: 1rem 0;
+    }
+    
+    .loader-spinner {
+      border: 4px solid rgba(0,0,0,0.1);
+      border-radius: 50%;
+      border-top: 4px solid var(--gold);
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .reservation-infos {
+        grid-template-columns: 1fr;
+        margin: 1rem;
+      }
+      
+      .experiences-list {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-actions {
+        flex-direction: column-reverse;
+        gap: 1rem;
+      }
+      
+      .form-button {
+        width: 100%;
+      }
+      
+      .step-label {
+        display: none;
+      }
+    }
+    
+    /* Animation de la page */
+    @keyframes slideIn {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    .reservation-main {
+      animation: slideIn 0.8s ease-out;
+    }
+    
+    /* Accessibilité */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+    
+    /* Améliorations pour les inputs */
+    input[type="date"]::before {
+      content: attr(placeholder);
+      color: #999;
+      margin-right: 0.5em;
+    }
+    
+    input[type="date"]:focus::before,
+    input[type="date"]:valid::before {
+      content: "";
+    }
+  </style>
+</head>
+<body>
+<!-- HEADER NOMAD'ART -->
+<header class="nomad-header">
+    <div class="header-container">
+        <a href="/" class="logo">
+            <div class="logo-icon"></div>
+            <span class="logo-text">NOMAD'ART </span>
+        </a>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link" id="nav-accueil">Accueil</a>
+            <a href="index.html#destinations" class="nav-link" id="nav-destinations">Destinations</a>
+            <a href="index.html#artistes" class="nav-link" id="nav-artistes">Artistes</a>
+            <a href="index.html#experiences" class="nav-link" id="nav-experiences">Expériences</a>
+            <a href="index.html#ethique" class="nav-link" id="nav-ethique">Notre Éthique</a>
+        </nav>
+        <button class="cta-header" id="header-reserver" onclick="window.location.href='reservation.html'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span id="header-reserver-text">Réserver</span>
+        </button>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</header>
+
+<main>
+  <div class="reservation-container">
+    <div class="reservation-main">
+      <!-- En-tête de réservation -->
+      <div class="reservation-header">
+        <h1 class="reservation-title"><i class="fas fa-calendar-check" aria-hidden="true"></i> Réserver mon séjour</h1>
+        <p class="reservation-subtitle">Vivez une expérience artistique inoubliable en Afrique de l'Ouest</p>
+      </div>
+      
+      <!-- Informations pratiques -->
+      <div class="reservation-infos">
+        <div class="info-card">
+          <h3><i class="fas fa-calendar-alt" aria-hidden="true"></i> Dates & Tarifs</h3>
+          <ul>
+            <li><i class="fas fa-circle" aria-hidden="true"></i> <b>Dates :</b> Toute l'année, sur demande</li>
+            <li><i class="fas fa-circle" aria-hidden="true"></i> <b>Tarifs :</b> À partir de 350€ la semaine</li>
+            <li><i class="fas fa-circle" aria-hidden="true"></i> <b>Durée :</b> De 3 jours à 3 semaines</li>
+          </ul>
+        </div>
+        
+        <div class="info-card">
+          <h3><i class="fas fa-check-circle" aria-hidden="true"></i> Inclus</h3>
+          <ul>
+            <li><i class="fas fa-circle" aria-hidden="true"></i> Ateliers avec artistes locaux</li>
+            <li><i class="fas fa-circle" aria-hidden="true"></i> Hébergement en écolodge</li>
+            <li><i class="fas fa-circle" aria-hidden="true"></i> Repas traditionnels</li>
+            <li><i class="fas fa-circle" aria-hidden="true"></i> Transport sur place</li>
+          </ul>
+        </div>
+        
+        <div class="info-card">
+          <h3><i class="fas fa-info-circle" aria-hidden="true"></i> Contact</h3>
+          <ul>
+            <li><i class="fas fa-circle" aria-hidden="true"></i> <b>Email :</b> <a href="mailto:contact@nomadart.com" class="contact-mail">contact@nomadart.com</a></li>
+            <li><i class="fas fa-circle" aria-hidden="true"></i> <b>Téléphone :</b> +33 6 12 34 56 78</li>
+            <li><i class="fas fa-circle" aria-hidden="true"></i> <b>Pays :</b> Mali, Sénégal, Burkina Faso</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Sélection d'expériences -->
+      <div class="experiences-section">
+        <h2 class="section-title">Nos Expériences Artistiques</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem;">Choisissez l'expérience qui correspond à vos aspirations artistiques et culturelles</p>
+        
+        <div class="experiences-list">
+          <div class="experience-card" style="animation-delay: 0.1s">
+            <img src="images/pexels-badun-17630326.jpg" alt="Atelier textile au Mali avec un artisan local" class="card-image">
+            <span class="card-badge">Nouveau</span>
+            <div class="experience-card-content">
+              <h3>Atelier textile au Mali</h3>
+              <p>Initiez-vous à l'art du tissage traditionnel avec un maître artisan local. Découvrez les techniques ancestrales du bogolan et repartez avec votre création.</p>
+              <div class="card-price">À partir de 390€</div>
+              <button class="card-button" onclick="selectExperience('Atelier textile au Mali', 390)" aria-label="Sélectionner l'atelier textile au Mali">
+                <i class="fas fa-plus-circle" aria-hidden="true"></i> Sélectionner
+              </button>
+            </div>
+          </div>
+          
+          <div class="experience-card" style="animation-delay: 0.2s">
+            <img src="images/pexels-efrem-efre-2786187-28284658.jpg" alt="Festival Nomad'Art avec musique et danse traditionnelles" class="card-image">
+            <div class="experience-card-content">
+              <h3>Festival Nomad'Art</h3>
+              <p>Vivez une semaine de rencontres, concerts et expositions au cœur des villages créatifs d'Afrique de l'Ouest. Une immersion totale dans l'art vivant.</p>
+              <div class="card-price">À partir de 450€</div>
+              <button class="card-button" onclick="selectExperience('Festival Nomad'Art', 450)" aria-label="Sélectionner le festival Nomad'Art">
+                <i class="fas fa-plus-circle" aria-hidden="true"></i> Sélectionner
+              </button>
+            </div>
+          </div>
+          
+          <div class="experience-card" style="animation-delay: 0.3s">
+            <img src="images/pexels-leon-aschemann-734730704-20901476.jpg" alt="Immersion artistique avec des artisans locaux" class="card-image">
+            <span class="card-badge">Populaire</span>
+            <div class="experience-card-content">
+              <h3>Immersion artistique</h3>
+              <p>Participez à des ateliers collectifs, découvrez les savoir-faire locaux et partagez des moments uniques avec les artistes dans leur environnement naturel.</p>
+              <div class="card-price">À partir de 550€</div>
+              <button class="card-button" onclick="selectExperience('Immersion artistique', 550)" aria-label="Sélectionner l'immersion artistique">
+                <i class="fas fa-plus-circle" aria-hidden="true"></i> Sélectionner
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Formulaire de réservation - version multi-étapes -->
+      <div class="reservation-form-section" id="reservation-form">
+        <div class="form-container">
+          <h2 class="section-title">Votre Réservation</h2>
+          
+          <div class="form-steps">
+            <div class="step active" id="step1">
+              1
+              <span class="step-label">Informations</span>
+            </div>
+            <div class="step" id="step2">
+              2
+              <span class="step-label">Séjour</span>
+            </div>
+            <div class="step" id="step3">
+              3
+              <span class="step-label">Options</span>
+            </div>
+          </div>
+          
+          <!-- Étape 1 - Informations personnelles -->
+          <div class="form-step active" id="form-step1">
+            <div class="form-group">
+              <label for="fullname">Nom complet <span class="required">*</span></label>
+              <input type="text" id="fullname" class="form-control" required aria-required="true">
+              <div class="error-message" id="fullname-error">Veuillez entrer votre nom complet</div>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Adresse email <span class="required">*</span></label>
+              <input type="email" id="email" class="form-control" required aria-required="true">
+              <div class="error-message" id="email-error">Veuillez entrer une adresse email valide</div>
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">Téléphone <span class="required">*</span></label>
+              <input type="tel" id="phone" class="form-control" required aria-required="true">
+              <div class="error-message" id="phone-error">Veuillez entrer un numéro de téléphone valide</div>
+            </div>
+            
+            <div class="form-actions">
+              <button type="button" class="form-button btn-primary" onclick="validateStep1()">
+                Suivant <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Étape 2 - Détails du séjour -->
+          <div class="form-step" id="form-step2">
+            <div class="form-group">
+              <label for="experience">Expérience choisie <span class="required">*</span></label>
+              <input type="text" id="experience" class="form-control" readonly aria-readonly="true">
+              <div class="error-message" id="experience-error">Veuillez sélectionner une expérience</div>
+              <button type="button" class="form-button btn-secondary" style="margin-top: 0.5rem;" onclick="scrollToExperiences()">
+                <i class="fas fa-search" aria-hidden="true"></i> Choisir une expérience
+              </button>
+            </div>
+            
+            <div class="form-group">
+              <label for="dates">Dates souhaitées <span class="required">*</span></label>
+              <input type="text" id="dates" class="form-control datepicker" placeholder="Sélectionnez vos dates" required aria-required="true">
+              <div class="error-message" id="dates-error">Veuillez sélectionner des dates valides</div>
+            </div>
+            
+            <div class="form-group">
+              <label for="participants">Nombre de participants <span class="required">*</span></label>
+              <select id="participants" class="form-control" required aria-required="true">
+                <option value="" disabled selected>Sélectionnez...</option>
+                <option value="1">1 personne</option>
+                <option value="2">2 personnes</option>
+                <option value="3">3 personnes</option>
+                <option value="4">4 personnes</option>
+                <option value="5">5+ personnes</option>
+              </select>
+              <div class="error-message" id="participants-error">Veuillez sélectionner le nombre de participants</div>
+            </div>
+            
+            <div class="booking-summary" id="booking-summary" style="display: none;">
+              <h3>Résumé de votre séjour</h3>
+              <div class="summary-item">
+                <span>Expérience :</span>
+                <span id="summary-experience"></span>
+              </div>
+              <div class="summary-item">
+                <span>Dates :</span>
+                <span id="summary-dates"></span>
+              </div>
+              <div class="summary-item">
+                <span>Participants :</span>
+                <span id="summary-participants"></span>
+              </div>
+              <div class="summary-item summary-total">
+                <span>Total estimé :</span>
+                <span id="summary-total"></span>
+              </div>
+            </div>
+            
+            <div class="form-actions">
+              <button type="button" class="form-button btn-secondary" onclick="prevStep(2, 1)">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> Précédent
+              </button>
+              <button type="button" class="form-button btn-primary" onclick="validateStep2()">
+                Suivant <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Étape 3 - Options et message -->
+          <div class="form-step" id="form-step3">
+            <div class="form-group">
+              <label for="accommodation">Type d'hébergement</label>
+              <select id="accommodation" class="form-control">
+                <option value="standard">Écolodge standard (inclus)</option>
+                <option value="comfort">Écolodge confort (+50€/semaine)</option>
+                <option value="premium">Case d'artiste premium (+120€/semaine)</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="diet">Régime alimentaire</label>
+              <select id="diet" class="form-control">
+                <option value="standard">Sans restriction</option>
+                <option value="vegetarian">Végétarien</option>
+                <option value="vegan">Végétalien</option>
+                <option value="halal">Halal</option>
+                <option value="other">Autre (précisez dans le message)</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Message (optionnel)</label>
+              <textarea id="message" class="form-control" rows="4" placeholder="Avez-vous des demandes particulières ?"></textarea>
+            </div>
+            
+            <div class="form-actions">
+              <button type="button" class="form-button btn-secondary" onclick="prevStep(3, 2)">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> Précédent
+              </button>
+              <button type="button" class="form-button btn-primary" onclick="submitReservation()" id="submit-button">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i> Envoyer la demande
+              </button>
+            </div>
+            
+            <div class="loader" id="form-loader">
+              <div class="loader-spinner"></div>
+              <p>Envoi en cours...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Confirmation de réservation -->
+      <div class="reservation-confirmation" id="reservation-confirmation">
+        <div class="confirmation-icon">
+          <i class="fas fa-check-circle" aria-hidden="true"></i>
+        </div>
+        <h2 class="confirmation-title">Demande envoyée avec succès !</h2>
+        <p class="confirmation-text">
+          Merci pour votre demande de réservation. Notre équipe va la traiter dans les plus brefs délais
+          et vous contactera pour finaliser votre séjour artistique.
+        </p>
+        
+        <div class="confirmation-details">
+          <p><strong>Référence :</strong> <span id="booking-ref">NA-2023-</span></p>
+          <p><strong>Expérience :</strong> <span id="confirmation-experience"></span></p>
+          <p><strong>Dates :</strong> <span id="confirmation-dates"></span></p>
+          <p><strong>Participants :</strong> <span id="confirmation-participants"></span></p>
+          <p>Nous vous avons envoyé un email de confirmation à <span id="confirmation-email"></span></p>
+        </div>
+        
+        <button class="form-button btn-primary" onclick="window.location.href='index.html'">
+          <i class="fas fa-home" aria-hidden="true"></i> Retour à l'accueil
+        </button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER EXISTANT -->
+<footer class="afro-footer">
+    <div class="footer-wave">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="#D3B88C"></path>
+            <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" fill="#D3B88C"></path>
+            <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="#D3B88C"></path>
+        </svg>
+    </div>
+    <div class="footer-container">
+        <div class="footer-col footer-about">
+            <div class="footer-logo">
+                <img src="images/pexels-1dera-16679219.jpg" alt="Nomad'Art Afreek" width="180">
+                <div class="logo-decoration"></div>
+            </div>
+            <p class="footer-description">
+                Plateforme d'expériences culturelles authentiques en Afrique de l'Ouest, créée en collaboration avec des communautés locales.
+            </p>
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook" class="social-icon">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" aria-label="Instagram" class="social-icon">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" aria-label="YouTube" class="social-icon">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" aria-label="TikTok" class="social-icon">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h3 class="footer-title" id="footer-explorer">Explorer</h3>
+            <ul class="footer-links">
+                <li><a href="index.html" id="footer-link-accueil">Accueil</a></li>
+                <li><a href="index.html#experiences" id="footer-link-experiences">Expériences</a></li>
+                <li><a href="index.html#artistes" id="footer-link-artistes">Artistes</a></li>
+                <li><a href="index.html#destinations" id="footer-link-destinations">Destinations</a></li>
+                <li><a href="index.html#festivals" id="footer-link-festivals">Festivals</a></li>
+                <li><a href="index.html#ethique" id="footer-link-blog">Ethique</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3 class="footer-title" id="footer-infos">Infos</h3>
+            <ul class="footer-links">
+                <li><a href="explications.html#faq" id="footer-link-faq">FAQ</a></li>
+                <li><a href="explications.html#conditions" id="footer-link-conditions">Conditions</a></li>
+                <li><a href="explications.html#confidentialite" id="footer-link-confidentialite">Confidentialité</a></li>
+                <li><a href="explications.html#charte-ethique" id="footer-link-ethique">Charte éthique</a></li>
+                <li><a href="explications.html#contact" id="footer-link-contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-container">
+            <div class="footer-legal">
+                <p id="footer-legal">&copy; 2023 Nomad'Art Afreek. Tous droits réservés.</p>
+                <div class="footer-lang">
+                    <select aria-label="Choisir la langue" id="footer-lang-select">
+                        <option value="fr">Français</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/fr.js"></script>
+<script>
+  // Initialisation du datepicker
+  document.addEventListener('DOMContentLoaded', function() {
+    flatpickr(".datepicker", {
+      mode: "range",
+      minDate: "today",
+      dateFormat: "d/m/Y",
+      locale: "fr",
+      disable: [
+        function(date) {
+          // Désactiver les dates passées
+          return date < new Date().setHours(0, 0, 0, 0);
+        }
+      ]
+    });
+  });
+
+  // Variables globales
+  let selectedExperience = {
+    name: '',
+    price: 0
+  };
+  
+  // Sélection d'une expérience
+  function selectExperience(name, price) {
+    selectedExperience = { name, price };
+    document.getElementById('experience').value = `${name} (${price}€)`;
+    document.getElementById('experience-error').style.display = 'none';
+    document.getElementById('experience').classList.remove('error');
+    
+    // Mettre à jour le résumé
+    updateBookingSummary();
+    
+    // Mettre en surbrillance la carte sélectionnée
+    const cards = document.querySelectorAll('.experience-card');
+    cards.forEach(card => {
+      card.style.borderColor = 'rgba(255, 215, 0, 0.1)';
+    });
+    event.target.closest('.experience-card').style.borderColor = '#FFD700';
+    
+    // Faire défiler jusqu'au formulaire
+    document.getElementById('reservation-form').scrollIntoView({ behavior: 'smooth' });
+  }
+  
+  // Fonction pour faire défiler jusqu'aux expériences
+  function scrollToExperiences() {
+    document.querySelector('.experiences-section').scrollIntoView({ behavior: 'smooth' });
+  }
+  
+  // Mise à jour du résumé de réservation
+  function updateBookingSummary() {
+    const experience = document.getElementById('experience').value;
+    const dates = document.getElementById('dates').value;
+    const participants = document.getElementById('participants').value;
+    
+    if (experience && dates && participants) {
+      document.getElementById('summary-experience').textContent = experience;
+      document.getElementById('summary-dates').textContent = dates;
+      document.getElementById('summary-participants').textContent = `${participants} personne(s)`;
+      
+      // Calcul du total estimé
+      const basePrice = selectedExperience.price;
+      const numParticipants = parseInt(participants) || 1;
+      let total = basePrice * numParticipants;
+      
+      // Afficher le résumé
+      document.getElementById('summary-total').textContent = `${total}€`;
+      document.getElementById('booking-summary').style.display = 'block';
+    }
+  }
+  
+  // Validation de l'étape 1
+  function validateStep1() {
+    let isValid = true;
+    const fullname = document.getElementById('fullname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    
+    // Validation du nom
+    if (!fullname) {
+      document.getElementById('fullname-error').style.display = 'block';
+      document.getElementById('fullname').classList.add('error');
+      isValid = false;
+    } else {
+      document.getElementById('fullname-error').style.display = 'none';
+      document.getElementById('fullname').classList.remove('error');
+    }
+    
+    // Validation de l'email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || !emailRegex.test(email)) {
+      document.getElementById('email-error').style.display = 'block';
+      document.getElementById('email').classList.add('error');
+      isValid = false;
+    } else {
+      document.getElementById('email-error').style.display = 'none';
+      document.getElementById('email').classList.remove('error');
+    }
+    
+    // Validation du téléphone (simplifiée)
+    if (!phone || phone.length < 8) {
+      document.getElementById('phone-error').style.display = 'block';
+      document.getElementById('phone').classList.add('error');
+      isValid = false;
+    } else {
+      document.getElementById('phone-error').style.display = 'none';
+      document.getElementById('phone').classList.remove('error');
+    }
+    
+    if (isValid) {
+      nextStep(1, 2);
+    } else {
+      // Faire défiler jusqu'au premier champ en erreur
+      const firstError = document.querySelector('.error');
+      if (firstError) {
+        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+  
+  // Validation de l'étape 2
+  function validateStep2() {
+    let isValid = true;
+    const experience = document.getElementById('experience').value;
+    const dates = document.getElementById('dates').value;
+    const participants = document.getElementById('participants').value;
+    
+    // Validation de l'expérience
+    if (!experience) {
+      document.getElementById('experience-error').style.display = 'block';
+      document.getElementById('experience').classList.add('error');
+      isValid = false;
+    } else {
+      document.getElementById('experience-error').style.display = 'none';
+      document.getElementById('experience').classList.remove('error');
+    }
+    
+    // Validation des dates
+    if (!dates) {
+      document.getElementById('dates-error').style.display = 'block';
+      document.getElementById('dates').classList.add('error');
+      isValid = false;
+    } else {
+      document.getElementById('dates-error').style.display = 'none';
+      document.getElementById('dates').classList.remove('error');
+    }
+    
+    // Validation des participants
+    if (!participants) {
+      document.getElementById('participants-error').style.display = 'block';
+      document.getElementById('participants').classList.add('error');
+      isValid = false;
+    } else {
+      document.getElementById('participants-error').style.display = 'none';
+      document.getElementById('participants').classList.remove('error');
+    }
+    
+    if (isValid) {
+      updateBookingSummary();
+      nextStep(2, 3);
+    } else {
+      // Faire défiler jusqu'au premier champ en erreur
+      const firstError = document.querySelector('.error');
+      if (firstError) {
+        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+  
+  // Navigation dans les étapes du formulaire
+  function nextStep(current, next) {
+    document.getElementById('form-step' + current).classList.remove('active');
+    document.getElementById('form-step' + next).classList.add('active');
+    document.getElementById('step' + current).classList.remove('active');
+    document.getElementById('step' + current).classList.add('completed');
+    document.getElementById('step' + next).classList.add('active');
+    
+    // Faire défiler vers le haut du formulaire
+    document.getElementById('reservation-form').scrollIntoView({ behavior: 'smooth' });
+  }
+  
+  function prevStep(current, prev) {
+    document.getElementById('form-step' + current).classList.remove('active');
+    document.getElementById('form-step' + prev).classList.add('active');
+    document.getElementById('step' + current).classList.remove('active');
+    document.getElementById('step' + prev).classList.add('active');
+  }
+  
+  // Soumission du formulaire
+  function submitReservation() {
+    // Afficher le loader
+    document.getElementById('form-loader').style.display = 'block';
+    document.getElementById('submit-button').disabled = true;
+    
+    // Simuler un envoi asynchrone
+    setTimeout(function() {
+      // Générer une référence aléatoire
+      const ref = 'NA-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+      
+      // Remplir les détails de confirmation
+      document.getElementById('booking-ref').textContent = ref;
+      document.getElementById('confirmation-experience').textContent = document.getElementById('experience').value;
+      document.getElementById('confirmation-dates').textContent = document.getElementById('dates').value;
+      document.getElementById('confirmation-participants').textContent = document.getElementById('participants').value + ' personne(s)';
+      document.getElementById('confirmation-email').textContent = document.getElementById('email').value;
+      
+      // Masquer le formulaire et afficher la confirmation
+      document.getElementById('reservation-form').style.display = 'none';
+      document.getElementById('reservation-confirmation').style.display = 'block';
+      
+      // Cacher le loader
+      document.getElementById('form-loader').style.display = 'none';
+      
+      // Faire défiler jusqu'à la confirmation
+      document.getElementById('reservation-confirmation').scrollIntoView({ behavior: 'smooth' });
+      
+      // Envoyer les données (simulation)
+      const formData = {
+        name: document.getElementById('fullname').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        experience: document.getElementById('experience').value,
+        dates: document.getElementById('dates').value,
+        participants: document.getElementById('participants').value,
+        accommodation: document.getElementById('accommodation').value,
+        diet: document.getElementById('diet').value,
+        message: document.getElementById('message').value,
+        reference: ref
+      };
+      
+      console.log('Données envoyées :', formData);
+      // Ici, vous pourriez ajouter un appel AJAX pour envoyer réellement les données
+      
+      // Réactiver le bouton
+      document.getElementById('submit-button').disabled = false;
+    }, 1500);
+  }
+  
+  // Écouteurs d'événements pour la mise à jour dynamique
+  document.getElementById('dates').addEventListener('change', updateBookingSummary);
+  document.getElementById('participants').addEventListener('change', updateBookingSummary);
+  
+  // Animation au chargement
+  document.addEventListener('DOMContentLoaded', function() {
+    // Activer les animations des cartes
+    const cards = document.querySelectorAll('.experience-card');
+    cards.forEach((card, index) => {
+      card.style.animationDelay = `${index * 0.1}s`;
+    });
+  });
+</script>
+</body>
+</html>

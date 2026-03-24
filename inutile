@@ -1,0 +1,460 @@
+ <!--nos experts et partenaires ,temoignages  <h1 id="pq">Pourquoi le Senegal?
+        FAIREUNESECTIONNOS VOYAGES SUR MESURE AVECDIV FAMILLES ET AVENTURE
+      </h1>
+    <div class="containerpq">
+        <div class="card">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
+                <path d="M384 312.7c-55.1 136.7-187.1 54-187.1 54-40.5 81.8-107.4 134.4-184.6 134.7-16.1 0-16.6-24.4 0-24.4 64.4-.3 120.5-42.7 157.2-110.1-41.1 15.9-118.6 27.9-161.6-82.2 109-44.9 159.1 11.2 178.3 45.5 9.9-24.4 17-50.9 21.6-79.7 0 0-139.7 21.9-149.5-98.1 119.1-47.9 152.6 76.7 152.6 76.7 1.6-16.7 3.3-52.6 3.3-53.4 0 0-106.3-73.7-38.1-165.2 124.6 43 61.4 162.4 61.4 162.4 .5 1.6 .5 23.8 0 33.4 0 0 45.2-89 136.4-57.5-4.2 134-141.9 106.4-141.9 106.4-4.4 27.4-11.2 53.4-20 77.5 0 0 83-91.8 172-20z" />
+            </svg>
+            <p><strong>Beautés naturelles :</strong> Découvrez les plages paradisiaques,le lac Rose,le resérve de bandia, le delta du saloum et plus encore..</p>
+        </div>
+        <div class="card">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+                <path d="M163.9 136.9c-29.4-29.8-29.4-78.2 0-108s77-29.8 106.4 0l17.7 18 17.7-18c29.4-29.8 77-29.8 106.4 0s29.4 78.2 0 108L310.5 240.1c-6.2 6.3-14.3 9.4-22.5 9.4s-16.3-3.1-22.5-9.4L163.9 136.9zM568.2 336.3c13.1 17.8 9.3 42.8-8.5 55.9L433.1 485.5c-23.4 17.2-51.6 26.5-80.7 26.5L192 512 32 512c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l36.8 0 44.9-36c22.7-18.2 50.9-28 80-28l78.3 0 16 0 64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l120.6 0 119.7-88.2c17.8-13.1 42.8-9.3 55.9 8.5zM193.6 384c0 0 0 0 0 0l-.9 0c.3 0 .6 0 .9 0z"/>
+            </svg>
+            <p><strong>Histoire et patrimoine :</strong> L’île de Gorée et Saint-Louis sont des joyaux historiques placés au patrimoine de l'UNESCO et les mégalithes de Sénégambie.</p>
+        </div>
+        <div class="card">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+                <path d="M211.2 96a64 64 0 1 0 -128 0 64 64 0 1 0 128 0zM32 256c0 17.7 14.3 32 32 32l85.6 0c10.1-39.4 38.6-71.5 75.8-86.6c-9.7-6-21.2-9.4-33.4-9.4l-96 0c-35.3 0-64 28.7-64 64zm461.6 32l82.4 0c17.7 0 32-14.3 32-32c0-35.3-28.7-64-64-64l-96 0c-11.7 0-22.7 3.1-32.1 8.6c38.1 14.8 67.4 47.3 77.7 87.4zM391.2 226.4c-6.9-1.6-14.2-2.4-21.6-2.4l-96 0c-8.5 0-16.7 1.1-24.5 3.1c-30.8 8.1-55.6 31.1-66.1 60.9c-3.5 10-5.5 20.8-5.5 32c0 17.7 14.3 32 32 32l224 0c17.7 0 32-14.3 32-32c0-11.2-1.9-22-5.5-32c-10.8-30.7-36.8-54.2-68.9-61.6zM563.2 96a64 64 0 1 0 -128 0 64 64 0 1 0 128 0zM321.6 192a80 80 0 1 0 0-160 80 80 0 1 0 0 160zM32 416c-17.7 0-32 14.3-32 32s14.3 32 32 32l576 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 416z" />
+            </svg>
+            <p><strong>Richesse culturelle :</strong> Découvrez la téranga(l’hospitalité sénégalaise),Artisanat : Bijoux, tissus (bazin, wax), sculptures et peintures typiques à ramener comme souvenirs.   
+            </p>
+        </div>
+        <div class="card">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512">
+                <path d="M320 64c-53 0-96 43-96 96 0 23.1 8.3 44.3 22.2 61l-112 0c-22.1 0-41.8 12.4-52.2 32L8.8 352H144v64H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h576c17.7 0 32-14.3 32-32s-14.3-32-32-32H496V352h135.2l-73.2-99.1c-10.4-19.6-30.1-32-52.2-32l-112 0c13.9-16.7 22.2-37.9 22.2-61 0-53-43-96-96-96z"/>
+            </svg>
+            <p><strong>Gastronomie locale :</strong> Dégustez des plats emblématiques comme le Thieboudienne, le Yassa ou le Mafé, accompagnés de délicieux jus locaux (bissap, bouye, gingembre).</p>
+        </div> 
+    </div>
+        <hr>
+   <h1>🔥 Tendances du moment</h1>
+       <div id="td">
+        <div class="Tendances">
+            <img src="images/360_F_606447326_v0mjafB2i6qQnS0l28MpGSOhC3tf3P3q.webp" alt="">
+            <h6 class="H6TD">Le desert de loumpoul</h6>
+            <button class="BTNTD" type="submit"> Découvrir
+            </button>
+        </div>
+        <div class="Tendances">
+            <img src="images/depositphotos_777684696-stock-photo-wild-african-birds-flock-pink.jpg" alt="">
+            <h6 class="H6TD">Lac rose</h6>
+            <button class="BTNTD" type="submit"> Découvrir
+            </button>
+        </div>
+        <div class="Tendances">
+            <img src="images/images (1).jpg" alt="">
+            <h6 class="H6TD">La casamance</h6>
+            <button class="BTNTD" type="submit"> Découvrir
+            </button>
+      </div>
+       <div class="Tendances">
+        <img src="images/girafe.jpg" alt="">
+        <h6 class="H6TD">Niokolo-Koba</h6>
+        <button class="BTNTD" type="submit"> Découvrir
+        </button>
+    </div>
+    <div class="Tendances">
+        <img src="images/5-1024x577.jpg" alt="">
+        <h6 class="H6TD">Ngor</h6>
+        <button class="BTNTD" type="submit"> Découvrir
+        </button>
+    </div>
+    <div class="Tendances">
+        <img src="images/Iles_de_la_Madeleine-Dakar_(8).jpg" alt="">
+        <h6 class="H6TD">ile de la Madeleine</h6>
+        <button class="BTNTD" type="submit"> Découvrir
+        </button>
+  </div>  
+  <div class="Tendances">
+    <img  src="images/kayak-au-senegal-wulser-yann-23068.jpg" alt="">
+    <h6 class="H6TD">Envie de faire du kayak?</h6>
+    <button class="BTNTD" type="submit"> Découvrir
+    </button>
+</div>
+<div class="Tendances">
+    <img  src="images/enfants-sautant-dans-les-dunes-au-senegal-r-buiret-8502.jpg" alt="">
+    <h6 class="H6TD">Ou de faire un tour vers les dunes</h6>
+    <button class="BTNTD" type="submit"> Découvrir
+    </button>
+</div>
+<div class="Tendances">
+    <img  src="images/village-au-senegal-adobestock-31445.jpg" alt="">
+    <h6 class="H6TD">Ou simplement profiter d'un séjour  au village</h6>
+    <button class="BTNTD" type="submit"> Découvrir
+    </button>
+</div>
+<div class="Tendances">
+    <img  src="images/une-ruelle-coloree-de-lile-de-goree-au-senegal-jana-25638.jpg" alt="">
+    <h6 class="H6TD">Aller à la découverte de l'ile de Gorée</h6>
+    <button class="BTNTD" type="submit"> Découvrir
+    </button>
+</div>
+<div class="Tendances">
+    <img  src="images/une-ruelle-coloree-de-lile-de-goree-au-senegal-jana-25638.jpg" alt="">
+    <h6 class="H6TD">Aller à la découverte de l'ile de Gorée</h6>
+    <button class="BTNTD" type="submit"> Découvrir
+    </button>
+</div>
+<div class="Tendances">
+    <img  src="images/une-ruelle-coloree-de-lile-de-goree-au-senegal-jana-25638.jpg" alt="">
+    <h6 class="H6TD">Aller à la découverte de l'ile de Gorée</h6>
+    <button class="BTNTD" type="submit"> Découvrir
+    </button>
+</div>
+  <details>
+    <summary>Voir plus</summary>
+    <p>Ce contenu n'est pas encore disponible.</p>
+</details>
+        </div>   
+        <div id="apresvp">
+            <img src="images/saly-768x456.webp" alt="">
+            <div id="apresvpbtn">
+                <h1>Concevez votre voyage  avec nos experts</h1>
+                <button  type="submit">Lancez-vous</button>
+            </div>
+       </div> 
+       
+       <section id="avis">
+        <h3><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="white">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H6l-4 4V6c0-1.1.9-2 2-2zm2 6v2h12v-2H6zm0 4v2h8v-2H6z"/>
+        </svg>
+         Les avis de nos voyageurs</h3>
+        
+        <div class="avis-container">
+            <article class="avisclient"> 
+                <p class="stars">⭐⭐⭐⭐⭐</p>
+                <h5>Valentine</h5>
+                <p class="date">Voyage effectué du 24/12/2023 au 04/01/2024</p>
+                <h2>Excellent voyage !</h2>
+                <p>"Le Sénégal est une destination incroyable ! J’ai passé deux semaines à explorer Dakar, l’île de Gorée et le désert de Lompoul. L’hospitalité des Sénégalais est juste exceptionnelle. La cuisine locale, notamment le thieboudienne, était délicieuse. Je recommande fortement cette destination pour ceux qui aiment la culture et l’aventure !"</p>
+            </article>
+    
+            <article class="avisclient"> 
+                <p class="stars">⭐⭐⭐⭐⭐</p>
+                <h5>Sara</h5>
+                <p class="date">Voyage effectué du 13/04/2024 au 21/04/2024</p>
+                <h2>Une destination étonnante</h2>
+                <p>"Le Sénégal est une belle destination, mais il faut être prêt à sortir de sa zone de confort. J’ai adoré Saint-Louis et ses maisons coloniales, mais certaines infrastructures touristiques pourraient être améliorées. Malgré cela, l’ambiance et la musique dans les rues rendent le voyage unique !"</p>
+            </article>
+    
+            <article class="avisclient"> 
+                <p class="stars">⭐⭐⭐⭐⭐</p>
+                <h5>Maryam</h5>
+                <p class="date">Voyage effectué du 06/04/2023 au 14/04/2023</p>
+                <h2>Étonnant et surprenant</h2>
+                <p>"J’ai été émerveillé par la diversité des paysages et la gentillesse des habitants. L’île de Gorée, chargée d’histoire, m’a beaucoup touché. Les plages de Saly sont magnifiques et parfaites pour se détendre. Mention spéciale aux marchés locaux où j’ai trouvé de superbes souvenirs artisanaux !"</p>
+            </article>
+    
+            <article class="avisclient"> 
+                <p class="stars">⭐⭐⭐⭐</p>
+                <h5>Stéphane</h5>
+                <p class="date">Voyage effectué du 17/12/2023 au 25/12/2023</p> 
+                <h2>Une grande découverte</h2>
+                <p>"Ce voyage m’a permis de découvrir une culture riche et chaleureuse. J’ai adoré visiter le lac Rose et faire un safari dans le parc du Djoudj. La musique et les danses traditionnelles étaient fascinantes ! Petit bémol : certaines routes sont un peu chaotiques, mais ça fait partie de l’aventure. À refaire !"</p>
+            </article>
+        </div>
+    </section>
+    <section id="pourqui">
+        <div ><img src="images/NOMAD2024-SENEGAL-5-1-scaled.jpg" alt="">
+        <h1> "Explorez le Sénégal : de l'océan à la savane.</h1>
+         </div>
+        <div ><img src="images/voyagefam.webp" alt="">
+            <h1> "Le Sénégal en famille : des souvenirs inoubliables."</h1>
+        </div>
+           <!Pour les familles : "Le Sénégal en famille : des souvenirs inoubliables."
+        Pour les aventuriers : "Explorez le Sénégal : de l'océan à la savane." -->
+    <!-- </section>
+     /* PQ le senegzl 
+#pq
+{
+    margin-left: 20px;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.containerpq
+{
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    justify-content: space-around;
+}
+.card
+{
+    width: 200px;
+    text-align: center;
+}
+.card svg
+{
+width: 70px;
+height: 70px;
+fill: #308a30;
+padding: 10px;
+}
+/* debut tendance 
+#td
+{
+    width: 100%;
+    text-align: center; 
+ }
+.Tendances
+{
+    width: auto;
+    height: auto;
+    display: inline-block;
+    margin-left: 40px;
+    margin-top: 20px;
+    position:relative ;
+}
+.Tendances img
+{
+    height: 300px;
+    width: 350px;
+    &:hover
+    {
+        filter: brightness(0.7);  
+    }
+}
+
+.H6TD, .BTNTD
+ {
+    position: absolute;
+    color: white; 
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8); 
+}
+.H6TD 
+{
+    top: 20%; 
+    left: 50%;  
+    transform: translate(-50%, -50%);  
+    font-size: 1.2rem;
+    z-index: 2;  
+}
+.BTNTD
+ {
+    bottom: 10%;  
+    left: 50%;  
+    transform: translateX(-50%); 
+    padding: 8px 15px;
+    background: #004d00;
+    background: #FFA500;
+
+    border-radius: 5px;
+    border: none;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+       &:hover
+    {  background: #FF8C00; /* Orange plus foncé 
+details {
+    margin: 10px 0;
+    cursor: pointer;
+    padding: 10px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    &:hover
+    {
+        color: #080d08df;
+    }
+}
+
+summary {
+    font-weight: bold;
+    outline: none;
+    font-size: x-large;
+}
+#apresvp
+{
+    width: 100%;
+    height: 500px;
+    background: url(images/s.webp) no-repeat center;
+    background-size:cover ;
+}
+#apresvp img
+{
+    width: 650px;
+    min-height: 500px;
+    float: right;
+}
+#apresvpbtn
+{
+    width: 750px;
+    height: 160px;
+    background: white;
+    margin-left: 70px;
+    text-align: center;
+    float: left;
+    margin-top: 200px;
+
+}
+#apresvpbtn button
+{
+    width: 200px;
+    padding: 12px;
+    font-size: x-large;
+    border-radius: 10px;
+    color: #308a30;
+    cursor: pointer;
+    background: transparent;
+    &:hover
+    {
+        color: #5a745a;
+    }
+}
+#apresvpbtn h1
+{
+    font-family:Arial, Helvetica, sans-serif ;
+}
+/* avis client 
+
+#avis
+{
+     text-align: center;
+    padding: 20px;
+    background:#ffa60061;
+
+}
+#avis h3
+{
+    font-size: x-large;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif
+}
+.avis-container
+ {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.avisclient {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    width: 300px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: left;
+
+
+    }
+    .avisclient h2 {
+        color: #d97706;
+        font-size: 1.2em;
+    }
+    
+    .stars {
+        font-size: 1.5em;
+        color: #ffcc00;
+    }
+    
+    .date {
+        font-style: italic;
+        color: #555;
+    }
+    #pourqui
+{
+    height: 1000px;
+    text-align: center;
+
+}
+#pourqui div
+{
+    max-width: calc(50% - 4px);
+    display: flex;
+    justify-content: center;
+    display: inline-block;
+    gap: 10px;
+}
+#pourqui div img
+{
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    width: 600px;
+    height: 500px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+     <footer>
+        <div id="bgfooter">
+       <h1>Une authentique évasion</h1>
+       <p>Nous organisons régulierement des évenements,inscrivez-vous à notre Newsteller pour ne rien rater.</p>
+     <div id="placemail">
+       <form action="#" method="post" class="subscription-form">
+           <input class="srch"  type="email" placeholder="Entrez votre email" required>
+           <button type="submit" class="btn2">Je m'inscris</button>
+       </form>
+     </div>
+   </div>
+   <div id="avantfootersuite">
+       <div class="contentavant">
+           <img src="images/casque-audio-des-auriculaires-avec-microphone-inclus.png" alt="">
+        <p>Besoin d'aide? </p>
+       </div>
+       <div class="contentavant">
+       <img src="images/paiement-securise.png" alt=""><p>Paiement sécurisé</p>
+       </div>
+       <div class="contentavant">
+       <img src="images/temps-restant.png" alt=""><p>Voyage vers les plus brefs délais</p>
+       </div>
+       <div class="contentavant">
+       <img src="images/pratique.png" alt=""><p>Satisfaction garantie</p>
+       </div>
+   </div> <hr>
+   <div id="footersuite">
+       <img src="images/HANOVER (1)vertfonce.png" alt="">
+   </div>
+   <div id="isole1" class="footersuite1">
+        <h6 class="h6">Des destinations sur mesure pour vous</h6>
+       <ul>
+           <li>Dakar</li>
+           <li>saint-Louis</li>
+           <li>Parc National du Djoudj</li>
+           <li> Lac Rose (Lac Retba)</li>
+           <li>Parc National de Niokolo-Koba</li>
+           <li> La Casamance</li>
+           <li>Îles du Sine-Saloum</li>
+           <li>Touba</li>
+           <li>Île de Fadiouth (Joal-Fadiouth)</li>
+           <li>Les Îles de la Madeleine</li>
+           <li>La Langue de Barbarie</li>
+           <li>Le Désert de Lompoul</li>
+           <li>Les Falaises de Popenguine</li>
+           <li>Le Delta du Saloum</li>
+           <li>Le Fouta-Toro</li>
+           <li>Île Cap Skirring</li>
+           <li>La Casamance</li>
+       </ul>
+   </div>
+   <div class="footersuite1">
+       <h6 class="h6">Qui sommes-nous?</h6>
+       <ul>
+           <li> Notre Dirigeante</li>
+           <li>Notre agence</li>
+           <li> Nos Partenaires</li>
+       </ul>
+   </div>
+   <div  id="isole" class="footersuite1">
+       <h6>Contact</h6>
+       <ul>
+           <li> <img src="images/telephone.png" alt="">: 00 221 77 656 09 25</li>
+           <li><img src="images/email.png" alt="">: Terangasenegal@gmail.com</li>
+           <li><img src="images/variante-despace-reserve-noire.png" alt=""> :Dakar, 35 Avenue Cheikh Anta Diop</li>
+       </ul>
+   </div> <br><br><br><br><br><br>
+   <hr>
+   <div id="finfooter">
+       <h6 class="h6">Suivez-nous</h6>
+       
+           <img class="img1" src="images/instagram.png" alt="">                    
+           
+           <img  class="img1"  src="images/tic-tac.png" alt="">
+       
+           <img  class="img1"  src="images/twitter.png" alt="">
+          
+           <img  class="img1" src="images/facebook.png" alt=""> <br> <br><br><br>
+           <button type="submit">Nous recrutons</button>
+   </div>
+   <div id="copy">  
+       <p>&copy; 2024 Terangasenegal. Tous droits réservés.</p>
+ </div> 
+</footer> 
+    

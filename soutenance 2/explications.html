@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glossaire Culturel – Nomad'Art Afreek</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #FFD700;
+      --deep-blue: #2E5266;
+      --rust-red: #A84448;
+      --cream: #FFF8E1;
+      --sable: #D3B88C;
+      --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+    }
+    
+    body {
+      background: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      color: #333;
+    }
+    
+    /* Header stylé */
+    .nomad-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      transition: var(--transition);
+    }
+    
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+    
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+      letter-spacing: 1px;
+    }
+    
+    /* Section principale */
+    .glossaire-container {
+      max-width: 1200px;
+      margin: 100px auto 50px;
+      padding: 0 2rem;
+    }
+    
+    .glossaire-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    
+    .glossaire-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--rust-red);
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .glossaire-header h1::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: var(--gold);
+    }
+    
+    .glossaire-header p {
+      font-size: 1.2rem;
+      color: var(--deep-blue);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    /* Barre de recherche */
+    .search-container {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0;
+      position: relative;
+      max-width: 600px;
+      margin: 2rem auto 3rem;
+    }
+    
+    .search-input {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 50px;
+      border: 2px solid var(--sable);
+      font-size: 1.1rem;
+      outline: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    
+    .search-input:focus {
+      border-color: var(--rust-red);
+      box-shadow: 0 4px 20px rgba(168, 68, 72, 0.2);
+    }
+    
+    .search-icon {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--deep-blue);
+      font-size: 1.2rem;
+    }
+    
+    /* Grille de cartes */
+    .glossaire-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 2rem;
+    }
+    
+    .glossaire-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .glossaire-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    .card-icon {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--gold), var(--rust-red));
+      color: white;
+      font-size: 2.5rem;
+    }
+    
+    .card-content {
+      padding: 20px;
+    }
+    
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--deep-blue);
+      margin-bottom: 10px;
+    }
+    
+    .card-desc {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      color: var(--rust-red);
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .card-btn i {
+      margin-left: 5px;
+      transition: var(--transition);
+    }
+    
+    .glossaire-card:hover .card-btn {
+      color: var(--deep-blue);
+    }
+    
+    .glossaire-card:hover .card-btn i {
+      transform: translateX(5px);
+    }
+    
+    /* Overlay de détail */
+    .detail-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+    
+    .detail-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .detail-container {
+      background: white;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 800px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(50px);
+      transition: var(--transition);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    
+    .detail-overlay.active .detail-container {
+      transform: translateY(0);
+    }
+    
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      background: var(--rust-red);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: var(--transition);
+    }
+    
+    .close-btn:hover {
+      background: var(--deep-blue);
+      transform: rotate(90deg);
+    }
+    
+    .detail-content {
+      padding: 40px;
+    }
+    
+    .detail-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    
+    .detail-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--gold), var(--rust-red));
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin-right: 20px;
+      flex-shrink: 0;
+    }
+    
+    .detail-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--deep-blue);
+      margin: 0;
+    }
+    
+    .detail-text {
+      line-height: 1.8;
+      color: #555;
+      font-size: 1.1rem;
+    }
+    
+    .detail-text b {
+      color: var(--deep-blue);
+    }
+    
+    /* Formulaire de contact */
+    .contact-form {
+      margin-top: 30px;
+      background: var(--cream);
+      padding: 25px;
+      border-radius: 15px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--deep-blue);
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid var(--sable);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    
+    .form-control:focus {
+      border-color: var(--rust-red);
+      outline: none;
+    }
+    
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    .submit-btn {
+      background: linear-gradient(to right, var(--gold), var(--rust-red));
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(168, 68, 72, 0.3);
+    }
+    
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(168, 68, 72, 0.4);
+    }
+    
+    .feedback-message {
+      margin-top: 15px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      display: none;
+    }
+    
+    .feedback-success {
+      background: rgba(76, 175, 80, 0.2);
+      color: #2E7D32;
+      display: block;
+    }
+    
+    .feedback-error {
+      background: rgba(244, 67, 54, 0.2);
+      color: #C62828;
+      display: block;
+    }
+    
+    /* Animation des cartes */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .glossaire-card {
+      animation: fadeInUp 0.6s ease forwards;
+      opacity: 0;
+    }
+    
+    .glossaire-card:nth-child(1) { animation-delay: 0.1s; }
+    .glossaire-card:nth-child(2) { animation-delay: 0.2s; }
+    .glossaire-card:nth-child(3) { animation-delay: 0.3s; }
+    .glossaire-card:nth-child(4) { animation-delay: 0.4s; }
+    .glossaire-card:nth-child(5) { animation-delay: 0.5s; }
+    .glossaire-card:nth-child(6) { animation-delay: 0.6s; }
+    .glossaire-card:nth-child(7) { animation-delay: 0.7s; }
+    .glossaire-card:nth-child(8) { animation-delay: 0.8s; }
+    .glossaire-card:nth-child(9) { animation-delay: 0.9s; }
+    .glossaire-card:nth-child(10) { animation-delay: 1s; }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .glossaire-header h1 {
+        font-size: 2.2rem;
+      }
+      
+      .glossaire-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .detail-content {
+        padding: 25px;
+      }
+      
+      .detail-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .detail-icon {
+        margin-right: 0;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="nomad-header">
+    <div class="header-container">
+      <a href="/" class="logo">
+        <div class="logo-icon"></div>
+        <span class="logo-text">NOMAD'ART</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="glossaire-container">
+    <div class="glossaire-header">
+      <h1><i class="fas fa-book-open"></i> Lexique Culturel</h1>
+      <p>Découvrez les termes clés et concepts qui définissent l'expérience Nomad'Art</p>
+    </div>
+    
+    <div class="search-container">
+      <input type="text" class="search-input" id="search-input" placeholder="Rechercher un terme...">
+      <i class="fas fa-search search-icon"></i>
+    </div>
+    
+    <div class="glossaire-grid" id="glossaire-grid">
+      <!-- Les cartes seront générées par JavaScript -->
+    </div>
+  </main>
+  
+  <!-- Overlay de détail -->
+  <div class="detail-overlay" id="detail-overlay">
+    <div class="detail-container">
+      <button class="close-btn" id="close-btn">&times;</button>
+      <div class="detail-content" id="detail-content">
+        <!-- Contenu injecté dynamiquement -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Données du glossaire
+    const glossaireData = [
+      {
+        id: "experiences",
+        icon: "fa-compass",
+        title: "Expériences",
+        desc: "Activités immersives pour découvrir l'art et la culture locale",
+        detail: `
+          <p><b>Expériences</b> désigne l'ensemble des activités immersives proposées par Nomad'Art Afreek. Chaque expérience est conçue pour :</p>
+          <ul>
+            <li>Vous plonger au cœur de l'art et des traditions locales</li>
+            <li>Favoriser la rencontre authentique avec les communautés</li>
+            <li>Créer des souvenirs uniques et personnels</li>
+          </ul>
+          <p><i>Exemples : ateliers créatifs, concerts privés, découvertes culinaires, visites guidées par des locaux.</i></p>
+          <div class="contact-form">
+            <h3>Intéressé par nos expériences ?</h3>
+            <form id="experience-form">
+              <div class="form-group">
+                <label for="email">Votre email</label>
+                <input type="email" class="form-control" id="email" required>
+              </div>
+              <button type="submit" class="submit-btn">Être informé des nouvelles expériences</button>
+              <div class="feedback-message" id="experience-feedback"></div>
+            </form>
+          </div>
+        `
+      },
+      {
+        id: "artistes",
+        icon: "fa-palette",
+        title: "Artistes",
+        desc: "Créateurs, artisans, musiciens et intervenants locaux",
+        detail: `
+          <p><b>Artistes</b> regroupe les talents locaux qui partagent leur savoir-faire :</p>
+          <ul>
+            <li>Sélectionnés pour leur excellence artistique</li>
+            <li>Engagés dans la transmission de leur culture</li>
+            <li>Rémunérés équitablement pour leur travail</li>
+          </ul>
+          <p>Nos artistes couvrent divers domaines : sculpture, musique, danse, tissage, poterie, conte, et bien d'autres.</p>
+          <div style="background: var(--cream); padding: 15px; border-radius: 10px; margin-top: 20px;">
+            <h4 style="margin-top: 0;">Prochainement : Rencontre avec Adama, maître tisserand malien</h4>
+            <p>Découvrez son atelier séculaire et initiez-vous au bogolan.</p>
+          </div>
+        `
+      },
+      {
+        id: "destinations",
+        icon: "fa-map-marked-alt",
+        title: "Destinations",
+        desc: "Villes et régions d'Afrique de l'Ouest où nous opérons",
+        detail: `
+          <p><b>Destinations</b> sont soigneusement sélectionnées pour :</p>
+          <ul>
+            <li>Leur richesse culturelle et historique</li>
+            <li>L'authenticité des rencontres possibles</li>
+            <li>Leur accessibilité et infrastructures</li>
+          </ul>
+          <p>Nos destinations phares incluent :</p>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 15px 0;">
+            <div style="background: var(--gold); color: white; padding: 8px 12px; border-radius: 5px; text-align: center;">Bamako</div>
+            <div style="background: var(--rust-red); color: white; padding: 8px 12px; border-radius: 5px; text-align: center;">Dakar</div>
+            <div style="background: var(--deep-blue); color: white; padding: 8px 12px; border-radius: 5px; text-align: center;">Saint-Louis</div>
+            <div style="background: var(--sable); color: white; padding: 8px 12px; border-radius: 5px; text-align: center;">Grand-Bassam</div>
+          </div>
+          <p>Nouvelles destinations à venir en 2024 !</p>
+        `
+      },
+      {
+        id: "ethique",
+        icon: "fa-heart",
+        title: "Éthique",
+        desc: "Nos engagements responsables et durables",
+        detail: `
+          <p>Notre <b>éthique</b> se décline en 5 piliers :</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+            <div style="background: rgba(255, 215, 0, 0.1); border-left: 4px solid var(--gold); padding: 10px;">
+              <h4 style="margin: 0 0 5px 0;">Équité</h4>
+              <p style="margin: 0;">Rémunération juste des artistes et guides</p>
+            </div>
+            <div style="background: rgba(168, 68, 72, 0.1); border-left: 4px solid var(--rust-red); padding: 10px;">
+              <h4 style="margin: 0 0 5px 0;">Authenticité</h4>
+              <p style="margin: 0;">Expériences réelles, pas de folklore</p>
+            </div>
+            <div style="background: rgba(46, 82, 102, 0.1); border-left: 4px solid var(--deep-blue); padding: 10px;">
+              <h4 style="margin: 0 0 5px 0;">Durabilité</h4>
+              <p style="margin: 0;">Impact positif sur l'environnement</p>
+            </div>
+            <div style="background: rgba(211, 184, 140, 0.1); border-left: 4px solid var(--sable); padding: 10px;">
+              <h4 style="margin: 0 0 5px 0;">Transmission</h4>
+              <p style="margin: 0;">Sauvegarde des savoir-faire</p>
+            </div>
+            <div style="background: rgba(255, 248, 225, 0.5); border-left: 4px solid var(--cream); padding: 10px;">
+              <h4 style="margin: 0 0 5px 0;">Respect</h4>
+              <p style="margin: 0;">Des communautés et de leur culture</p>
+            </div>
+          </div>
+          <p>Nous publions chaque année un rapport d'impact disponible sur demande.</p>
+        `
+      },
+      {
+        id: "immersion",
+        icon: "fa-water",
+        title: "Immersion",
+        desc: "Approche profonde de la culture locale",
+        detail: `
+          <p>Notre concept d'<b>immersion</b> va bien au-delà du tourisme classique :</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 15px; margin: 20px 0;">
+            <div style="flex: 1; min-width: 200px; background: white; padding: 15px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+              <h4 style="margin-top: 0; color: var(--rust-red);">Chez l'habitant</h4>
+              <p>Dormir dans des familles d'accueil sélectionnées</p>
+            </div>
+            <div style="flex: 1; min-width: 200px; background: white; padding: 15px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+              <h4 style="margin-top: 0; color: var(--deep-blue);">Ateliers participatifs</h4>
+              <p>Apprendre directement auprès des artisans</p>
+            </div>
+            <div style="flex: 1; min-width: 200px; background: white; padding: 15px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+              <h4 style="margin-top: 0; color: var(--gold);">Rencontres exclusives</h4>
+              <p>Échanges privilégiés avec les artistes</p>
+            </div>
+          </div>
+          <p><i>"L'immersion, c'est sortir de sa zone de confort pour entrer dans la réalité de l'autre."</i> - Fatou, notre guide à Dakar</p>
+        `
+      }
+    ];
+
+    // Éléments DOM
+    const grid = document.getElementById('glossaire-grid');
+    const searchInput = document.getElementById('search-input');
+    const overlay = document.getElementById('detail-overlay');
+    const closeBtn = document.getElementById('close-btn');
+    const detailContent = document.getElementById('detail-content');
+
+    // Générer les cartes
+    function renderCards(filter = '') {
+      grid.innerHTML = '';
+      
+      const filteredData = filter 
+        ? glossaireData.filter(item => 
+            item.title.toLowerCase().includes(filter.toLowerCase()) || 
+            item.desc.toLowerCase().includes(filter.toLowerCase())
+          )
+        : glossaireData;
+      
+      if (filteredData.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+            <i class="fas fa-search" style="font-size: 3rem; color: var(--rust-red); margin-bottom: 20px;"></i>
+            <h3 style="color: var(--deep-blue);">Aucun résultat trouvé</h3>
+            <p>Essayez avec d'autres termes de recherche</p>
+          </div>
+        `;
+        return;
+      }
+      
+      filteredData.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'glossaire-card';
+        card.innerHTML = `
+          <div class="card-icon">
+            <i class="fas ${item.icon}"></i>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-desc">${item.desc}</p>
+            <a class="card-btn">En savoir plus <i class="fas fa-arrow-right"></i></a>
+          </div>
+        `;
+        
+        card.addEventListener('click', () => openDetail(item));
+        grid.appendChild(card);
+      });
+    }
+
+    // Ouvrir le détail
+    function openDetail(item) {
+      detailContent.innerHTML = `
+        <div class="detail-header">
+          <div class="detail-icon">
+            <i class="fas ${item.icon}"></i>
+          </div>
+          <h2 class="detail-title">${item.title}</h2>
+        </div>
+        <div class="detail-text">
+          ${item.detail}
+        </div>
+      `;
+      
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      
+      // Gestion du formulaire
+      const form = document.getElementById('experience-form');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const email = document.getElementById('email').value;
+          const feedback = document.getElementById('experience-feedback');
+          
+          if (email.includes('@')) {
+            feedback.textContent = 'Merci ! Vous serez informé des nouvelles expériences.';
+            feedback.className = 'feedback-message feedback-success';
+            form.reset();
+          } else {
+            feedback.textContent = 'Veuillez entrer une adresse email valide';
+            feedback.className = 'feedback-message feedback-error';
+          }
+        });
+      }
+    }
+
+    // Fermer le détail
+    function closeDetail() {
+      overlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Événements
+    searchInput.addEventListener('input', () => renderCards(searchInput.value));
+    closeBtn.addEventListener('click', closeDetail);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeDetail();
+    });
+
+    // Initialisation
+    renderCards();
+    
+    // Ouvrir un élément si hash dans l'URL
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.location.hash) {
+        const id = window.location.hash.substring(1);
+        const item = glossaireData.find(i => i.id === id);
+        if (item) openDetail(item);
+      }
+    });
+  </script>
+</body>
+</html>

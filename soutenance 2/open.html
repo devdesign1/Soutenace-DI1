@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Problème→Startup | Plateforme collaborative</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #7B61FF;
+      --primary-light: rgba(123, 97, 255, 0.1);
+      --text-dark: #1A1D2B;
+      --text-medium: #5E6272;
+      --text-light: #8E92A3;
+      --background: #F8FAFF;
+      --surface: #FFFFFF;
+      --border: #E4E7EC;
+      --success: #00C9A7;
+      --danger: #FF4D79;
+      --warning: #FFB800;
+      --shadow-sm: 0px 4px 12px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0px 8px 24px rgba(123, 97, 255, 0.1);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--background);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Header moderne avec dropdown */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 250, 255, 0.98);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 600px;
+      margin: 0 2rem;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-family: inherit;
+      background-color: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .search-bar input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(123, 97, 255, 0.2);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+    }
+
+    .user-menu {
+      position: relative;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 600;
+    }
+
+    .user-avatar:hover {
+      transform: scale(1.05);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.5rem);
+      background-color: var(--surface);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      width: 240px;
+      overflow: hidden;
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(-10px);
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .user-menu.active .dropdown-menu {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .dropdown-header {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .dropdown-header-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    .dropdown-header-info h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .dropdown-header-info p {
+      font-size: 0.85rem;
+      color: var(--text-medium);
+    }
+
+    .dropdown-item {
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-dark);
+      transition: var(--transition);
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .dropdown-item i {
+      width: 20px;
+      text-align: center;
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background-color: var(--border);
+      margin: 0.25rem 0;
+    }
+
+    /* Main content */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+      background-color: var(--surface);
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-tab {
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .filter-tab.active {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .filter-tab:not(.active):hover {
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Problems grid */
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .problem-card {
+      background-color: var(--surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      border: 1px solid var(--border);
+    }
+
+    .problem-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .problem-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .problem-content {
+      padding: 1.25rem;
+    }
+
+    .problem-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .problem-description {
+      color: var(--text-medium);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .problem-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .problem-category {
+      padding: 0.25rem 0.75rem;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .problem-stats {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .problem-stat {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.85rem;
+      color: var(--text-medium);
+    }
+
+    .problem-stat i {
+      font-size: 0.9rem;
+    }
+
+    .problem-stat.likes i {
+      color: var(--danger);
+    }
+
+    .problem-stat.comments i {
+      color: var(--primary);
+    }
+
+    /* Floating action button */
+    .fab {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(123, 97, 255, 0.3);
+      cursor: pointer;
+      transition: var(--transition);
+      z-index: 10;
+      border: none;
+    }
+
+    .fab:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 28px rgba(123, 97, 255, 0.4);
+    }
+
+    /* Responsive design */
+    @media (max-width: 1024px) {
+      .problems-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        padding: 1rem;
+      }
+
+      .search-bar {
+        margin: 0 1rem;
+      }
+
+      .container {
+        padding: 1.5rem;
+      }
+
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .filter-tabs {
+        width: 100%;
+        overflow-x: auto;
+        padding: 0.5rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .header {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .search-bar {
+        order: 3;
+        width: 100%;
+        margin: 0;
+      }
+
+      .problems-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header avec menu utilisateur -->
+  <header class="header">
+    <a href="#" class="logo">
+      <span class="logo-icon"><i class="fas fa-lightbulb"></i></span>
+      <span>Problème→Startup</span>
+    </a>
+
+    <div class="search-bar">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" placeholder="Rechercher des problèmes...">
+    </div>
+
+    <div class="user-menu" id="userMenu">
+      <div class="user-avatar" id="userAvatar">JP</div>
+      <div class="dropdown-menu">
+        <div class="dropdown-header">
+          <div class="dropdown-header-avatar">JP</div>
+          <div class="dropdown-header-info">
+            <h3>Jean Dupont</h3>
+            <p>Solutionneur</p>
+          </div>
+        </div>
+        <a href="espace-personnel.html" class="dropdown-item">
+          <i class="fas fa-user"></i>
+          <span>Mon espace</span>
+        </a>
+        <a href="mes-problemes.html" class="dropdown-item">
+          <i class="fas fa-lightbulb"></i>
+          <span>Mes problèmes</span>
+        </a>
+        <a href="solutions.html" class="dropdown-item">
+          <i class="fas fa-rocket"></i>
+          <span>Mes solutions</span>
+        </a>
+        <div class="dropdown-divider"></div>
+        <a href="parametres.html" class="dropdown-item">
+          <i class="fas fa-cog"></i>
+          <span>Paramètres</span>
+        </a>
+        <a href="deconnexion.html" class="dropdown-item">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Déconnexion</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="container">
+    <div class="page-header">
+      <h1 class="page-title">Tous les problèmes</h1>
+      <div class="filter-tabs">
+        <div class="filter-tab active">Tous</div>
+        <div class="filter-tab">Populaires</div>
+        <div class="filter-tab">Récents</div>
+        <div class="filter-tab">Non résolus</div>
+      </div>
+    </div>
+
+    <!-- Grille des problèmes -->
+    <div class="problems-grid" id="problemsGrid">
+      <!-- Problème 1 -->
+      <div class="problem-card">
+        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca" alt="Recyclage" class="problem-image">
+        <div class="problem-content">
+          <h3 class="problem-title">Difficulté à recycler certains déchets ménagers</h3>
+          <p class="problem-description">
+            Beaucoup de produits du quotidien ne sont pas recyclables ou nécessitent des solutions spécialisées.
+            Comment simplifier le recyclage pour les particuliers ?
+          </p>
+          <div class="problem-meta">
+            <span class="problem-category">Écologie</span>
+            <div class="problem-stats">
+              <span class="problem-stat likes"><i class="fas fa-heart"></i> 245</span>
+              <span class="problem-stat comments"><i class="fas fa-comment"></i> 32</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Problème 2 -->
+      <div class="problem-card">
+        <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b" alt="Transport" class="problem-image">
+        <div class="problem-content">
+          <h3 class="problem-title">Surcharge des transports en commun aux heures de pointe</h3>
+          <p class="problem-description">
+            Les transports en commun sont bondés aux heures d'affluence, rendant les trajets inconfortables.
+            Quelles solutions pour mieux répartir les flux ou offrir des alternatives ?
+          </p>
+          <div class="problem-meta">
+            <span class="problem-category">Mobilité</span>
+            <div class="problem-stats">
+              <span class="problem-stat likes"><i class="fas fa-heart"></i> 189</span>
+              <span class="problem-stat comments"><i class="fas fa-comment"></i> 45</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Problème 3 -->
+      <div class="problem-card">
+        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308" alt="Artisan" class="problem-image">
+        <div class="problem-content">
+          <h3 class="problem-title">Trouver des artisans fiables pour les travaux</h3>
+          <p class="problem-description">
+            Il est difficile de trouver des artisans compétents et honnêtes pour les travaux à domicile.
+            Comment créer un système de recommandation fiable avec notation transparente ?
+          </p>
+          <div class="problem-meta">
+            <span class="problem-category">Services</span>
+            <div class="problem-stats">
+              <span class="problem-stat likes"><i class="fas fa-heart"></i> 156</span>
+              <span class="problem-stat comments"><i class="fas fa-comment"></i> 28</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Problème 4 -->
+      <div class="problem-card">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d" alt="Bureau" class="problem-image">
+        <div class="problem-content">
+          <h3 class="problem-title">Difficulté à manger sainement au travail</h3>
+          <p class="problem-description">
+            Entre les réunions et la charge de travail, il est difficile de trouver le temps de manger sainement.
+            Quelles solutions pour des repas équilibrés et rapides ?
+          </p>
+          <div class="problem-meta">
+            <span class="problem-category">Santé</span>
+            <div class="problem-stats">
+              <span class="problem-stat likes"><i class="fas fa-heart"></i> 132</span>
+              <span class="problem-stat comments"><i class="fas fa-comment"></i> 19</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Problème 5 -->
+      <div class="problem-card">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Nature" class="problem-image">
+        <div class="problem-content">
+          <h3 class="problem-title">Manque d'espaces verts en milieu urbain</h3>
+          <p class="problem-description">
+            Les villes manquent d'espaces verts accessibles pour les citadins.
+            Comment créer plus de zones végétalisées dans les centres-villes ?
+          </p>
+          <div class="problem-meta">
+            <span class="problem-category">Urbanisme</span>
+            <div class="problem-stats">
+              <span class="problem-stat likes"><i class="fas fa-heart"></i> 98</span>
+              <span class="problem-stat comments"><i class="fas fa-comment"></i> 14</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Problème 6 -->
+      <div class="problem-card">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf" alt="Argent" class="problem-image">
+        <div class="problem-content">
+          <h3 class="problem-title">Gestion compliquée des finances personnelles</h3>
+          <p class="problem-description">
+            Beaucoup de personnes ont du mal à suivre leurs dépenses et épargnes.
+            Comment simplifier la gestion financière au quotidien ?
+          </p>
+          <div class="problem-meta">
+            <span class="problem-category">Finance</span>
+            <div class="problem-stats">
+              <span class="problem-stat likes"><i class="fas fa-heart"></i> 87</span>
+              <span class="problem-stat comments"><i class="fas fa-comment"></i> 22</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bouton flottant pour ajouter un problème -->
+  <button class="fab" id="addProblemBtn">
+    <i class="fas fa-plus"></i>
+  </button>
+
+  <script>
+    // Gestion du menu utilisateur
+    const userMenu = document.getElementById('userMenu');
+    const userAvatar = document.getElementById('userAvatar');
+
+    userAvatar.addEventListener('click', function(e) {
+      e.stopPropagation();
+      userMenu.classList.toggle('active');
+    });
+
+    // Fermer le menu quand on clique ailleurs
+    document.addEventListener('click', function() {
+      userMenu.classList.remove('active');
+    });
+
+    // Empêcher la fermeture quand on clique dans le menu
+    document.querySelector('.dropdown-menu').addEventListener('click', function(e) {
+      e.stopPropagation();
+    });
+
+    // Gestion des filtres
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', function() {
+        filterTabs.forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        // Ici vous pourriez filtrer les problèmes
+      });
+    });
+
+    // Bouton d'ajout
+    document.getElementById('addProblemBtn').addEventListener('click', function() {
+      alert("Redirection vers le formulaire d'ajout de problème");
+      // window.location.href = 'ajout-probleme.html';
+    });
+
+    // Charger les problèmes depuis le localStorage ou une API
+    document.addEventListener('DOMContentLoaded', function() {
+      // Exemple: charger les données utilisateur
+      const userData = JSON.parse(localStorage.getItem('userData')) || {
+        name: 'Jean Dupont',
+        role: 'Solutionneur'
+      };
+      
+      // Mettre à jour l'interface
+      document.querySelector('.dropdown-header-avatar').textContent = 
+        userData.name.split(' ').map(n => n[0]).join('');
+      document.querySelector('.dropdown-header-info h3').textContent = userData.name;
+      document.querySelector('.dropdown-header-info p').textContent = userData.role;
+      document.getElementById('userAvatar').textContent = 
+        userData.name.split(' ').map(n => n[0]).join('');
+    });
+  </script>
+</body>
+</html>

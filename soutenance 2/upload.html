@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload des œuvres - Nomad'Art Afreek</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #A84448;
+      --secondary: #FFD700;
+      --dark: #2E5266;
+      --light: #FFFBE9;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Header */
+    .upload-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+      color: white;
+      padding: 5rem 0 2rem;
+      text-align: center;
+    }
+
+    .upload-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.2);
+      margin-top: 2rem;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      width: 33%;
+      background: var(--secondary);
+      transition: width 0.5s ease;
+    }
+
+    /* Zone d'upload */
+    .upload-section {
+      padding: 3rem 0;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .upload-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .dropzone {
+      border: 2px dashed #ddd;
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      margin: 2rem 0;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .dropzone:hover {
+      border-color: var(--primary);
+      background: rgba(168, 68, 72, 0.05);
+    }
+
+    .dropzone.active {
+      border-color: var(--secondary);
+      background: rgba(255, 215, 0, 0.05);
+    }
+
+    .upload-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    .btn-upload {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 1rem;
+    }
+
+    .btn-upload:hover {
+      background: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    /* Prévisualisation */
+    .preview-section {
+      margin-top: 2rem;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .preview-card {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .preview-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .remove-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .remove-btn:hover {
+      background: var(--primary);
+    }
+
+    /* Formulaire */
+    .form-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: var(--secondary);
+      color: var(--dark);
+      font-weight: 700;
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: block;
+      margin: 2rem auto 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .upload-header h1 {
+        font-size: 2rem;
+      }
+      
+      .preview-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- En-tête -->
+  <header class="nomad-header">
+    <div class="header-container">
+        <a href="/" class="logo">
+            <div class="logo-icon"></div>
+            <span class="logo-text">NOMAD'ART </span>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link" id="nav-accueil">Accueil</a>
+            <a href="index.html#destinations" class="nav-link" id="nav-destinations">Destinations</a>
+            <a href="index.html#artistes" class="nav-link" id="nav-artistes">Artistes</a>
+            <a href="index.html#experiences" class="nav-link" id="nav-experiences">Expériences</a>
+            <a href="index.html#ethique" class="nav-link" id="nav-ethique">Notre Éthique</a>
+        </nav>
+
+        <button class="cta-header" id="header-reserver" onclick="window.location.href='reservation.html'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span id="header-reserver-text">Réserver</span>
+        </button>
+
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</header> <br><br><br>
+  <header class="upload-header">
+    <div class="container">
+      <h1><i class="fas fa-cloud-upload-alt"></i> Upload de vos œuvres</h1>
+      <p>Finalisez votre participation en partageant vos créations</p>
+      <div class="progress-bar">
+        <div class="progress" id="progress-bar"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="container">
+    <section class="upload-section">
+      <div class="upload-card">
+        <h2>Étape 1 : Téléversement des œuvres</h2>
+        <p class="subtitle">Formats acceptés : JPG, PNG, PDF (max. 10MB par fichier)</p>
+        
+        <div class="dropzone" id="dropzone">
+          <div class="upload-icon">
+            <i class="fas fa-images"></i>
+          </div>
+          <h3>Glissez-déposez vos fichiers ici</h3>
+          <p>ou</p>
+          <button class="btn-upload" id="browse-btn">Parcourir vos fichiers</button>
+          <input type="file" id="file-input" class="file-input" multiple accept="image/*,.pdf">
+        </div>
+
+        <div class="preview-section">
+          <h3>Vos œuvres à uploader</h3>
+          <div class="preview-grid" id="preview-grid">
+            <!-- Les prévisualisations apparaîtront ici -->
+          </div>
+        </div>
+      </div>
+
+      <div class="upload-card" style="margin-top: 2rem;">
+        <h2>Étape 2 : Informations complémentaires</h2>
+        
+        <form id="artwork-form">
+          <div class="form-group">
+            <label for="artwork-title">Titre de l'œuvre *</label>
+            <input type="text" id="artwork-title" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="artwork-technique">Technique utilisée *</label>
+            <select id="artwork-technique" required>
+              <option value="">Sélectionnez...</option>
+              <option>Peinture</option>
+              <option>Sculpture</option>
+              <option>Photographie</option>
+              <option>Installation</option>
+              <option>Art numérique</option>
+              <option>Mixte</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="artwork-dimensions">Dimensions (L x l x H en cm)</label>
+            <input type="text" id="artwork-dimensions" placeholder="Ex: 120 x 80 x 40">
+          </div>
+          
+          <div class="form-group">
+            <label for="artwork-description">Description (max 300 caractères)</label>
+            <textarea id="artwork-description" maxlength="300"></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label>
+              <input type="checkbox" required> Je certifie être l'auteur de ces œuvres *
+            </label>
+          </div>
+          
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-paper-plane"></i> Soumettre mes œuvres
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer class="afro-footer">
+    <div class="footer-wave">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="#D3B88C"></path>
+            <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" fill="#D3B88C"></path>
+            <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="#D3B88C"></path>
+        </svg>
+    </div>
+
+    <div class="footer-container">
+        <!-- Colonne 1 : Logo & Description -->
+        <div class="footer-col footer-about">
+            <div class="footer-logo">
+                <img src="logo-afro-experience.svg" alt="Nomad'Art Afreek" width="180">
+                <div class="logo-decoration"></div>
+            </div>
+            <p class="footer-description">
+                Plateforme d'expériences culturelles authentiques en Afrique de l'Ouest, créée en collaboration avec des communautés locales.
+            </p>
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook" class="social-icon">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" aria-label="Instagram" class="social-icon">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" aria-label="YouTube" class="social-icon">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" aria-label="TikTok" class="social-icon">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Colonne 2 : Liens rapides -->
+        <div class="footer-col">
+            <h3 class="footer-title" id="footer-explorer">Explorer</h3>
+            <ul class="footer-links">
+                <li><a href="#experiences" id="footer-link-experiences">Expériences</a></li>
+                <li><a href="#artistes" id="footer-link-artistes">Artistes</a></li>
+                <li><a href="#destinations" id="footer-link-destinations">Destinations</a></li>
+                <li><a href="#festivals" id="footer-link-festivals">Festivals</a></li>
+                <li><a href="#ethique" id="footer-link-blog">Ethique</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne 3 : Infos pratiques -->
+        <div class="footer-col">
+            <h3 class="footer-title" id="footer-infos">Infos</h3>
+            <ul class="footer-links">
+                <li><a href="explications.html#faq" id="footer-link-faq">FAQ</a></li>
+                <li><a href="explications.html#conditions" id="footer-link-conditions">Conditions</a></li>
+                <li><a href="explications.html#confidentialite" id="footer-link-confidentialite">Confidentialité</a></li>
+                <li><a href="explications.html#charte-ethique" id="footer-link-ethique">Charte éthique</a></li>
+                <li><a href="explications.html#contact" id="footer-link-contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer bas -->
+    <div class="footer-bottom">
+        <div class="footer-container">
+            <div class="footer-legal">
+                <p id="footer-legal">&copy; 2023 Nomad'Art Afreek. Tous droits réservés.</p>
+                <div class="footer-lang">
+                    <select aria-label="Choisir la langue" id="footer-lang-select">
+                        <option value="fr">Français</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('file-input');
+      const browseBtn = document.getElementById('browse-btn');
+      const previewGrid = document.getElementById('preview-grid');
+      const form = document.getElementById('artwork-form');
+      const progressBar = document.getElementById('progress-bar');
+      
+      let files = [];
+      
+      // Gestion du clic sur le bouton Parcourir
+      browseBtn.addEventListener('click', () => fileInput.click());
+      
+      // Gestion de la sélection de fichiers
+      fileInput.addEventListener('change', function() {
+        files = Array.from(this.files);
+        updatePreviews();
+      });
+      
+      // Gestion du drag and drop
+      ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        dropzone.addEventListener(eventName, preventDefaults, false);
+      });
+      
+      function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      
+      ['dragenter', 'dragover'].forEach(eventName => {
+        dropzone.addEventListener(eventName, highlight, false);
+      });
+      
+      ['dragleave', 'drop'].forEach(eventName => {
+        dropzone.addEventListener(eventName, unhighlight, false);
+      });
+      
+      function highlight() {
+        dropzone.classList.add('active');
+      }
+      
+      function unhighlight() {
+        dropzone.classList.remove('active');
+      }
+      
+      dropzone.addEventListener('drop', function(e) {
+        const dt = e.dataTransfer;
+        files = Array.from(dt.files);
+        updatePreviews();
+      });
+      
+      // Mise à jour des prévisualisations
+      function updatePreviews() {
+        previewGrid.innerHTML = '';
+        
+        if (files.length === 0) {
+          previewGrid.innerHTML = '<p>Aucun fichier sélectionné</p>';
+          return;
+        }
+        
+        files.forEach((file, index) => {
+          const reader = new FileReader();
+          
+          reader.onload = function(e) {
+            const previewCard = document.createElement('div');
+            previewCard.className = 'preview-card';
+            
+            previewCard.innerHTML = `
+              <img src="${e.target.result}" class="preview-img" alt="Prévisualisation">
+              <div class="remove-btn" data-index="${index}">
+                <i class="fas fa-times"></i>
+              </div>
+            `;
+            
+            previewGrid.appendChild(previewCard);
+            
+            // Gestion de la suppression
+            previewCard.querySelector('.remove-btn').addEventListener('click', function() {
+              files.splice(index, 1);
+              updatePreviews();
+            });
+          };
+          
+          if (file.type.startsWith('image/')) {
+            reader.readAsDataURL(file);
+          } else {
+            // Pour les PDF ou autres fichiers
+            previewGrid.innerHTML += `
+              <div class="preview-card">
+                <div style="height:180px;display:flex;align-items:center;justify-content:center;background:#f5f5f5;">
+                  <i class="fas fa-file-pdf" style="font-size:3rem;color:var(--primary);"></i>
+                </div>
+                <div class="remove-btn" data-index="${index}">
+                  <i class="fas fa-times"></i>
+                </div>
+                <p style="padding:0.5rem;text-align:center;">${file.name}</p>
+              </div>
+            `;
+          }
+        });
+        
+        // Mise à jour de la barre de progression
+        progressBar.style.width = '66%';
+      }
+      
+      // Soumission du formulaire
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (files.length === 0) {
+          alert('Veuillez ajouter au moins une œuvre');
+          return;
+        }
+        
+        // Simulation d'envoi
+        progressBar.style.width = '100%';
+        progressBar.style.backgroundColor = '#4CAF50';
+        
+        setTimeout(() => {
+          alert('Vos œuvres ont bien été soumises ! Un email de confirmation vous a été envoyé.');
+          // Redirection vers l'espace artiste
+          window.location.href = 'artist-dashboard.html';
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
